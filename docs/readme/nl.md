@@ -1,14 +1,6 @@
 <div align="center">
 
-<a href="../../README.md"><img src="../languages/en.svg" height="32" alt="English"></a>
-<a href="fr.md"><img src="../languages/fr.svg" height="32" alt="Français"></a>
-<a href="de.md"><img src="../languages/de.svg" height="32" alt="Deutsch"></a>
-<a href="es.md"><img src="../languages/es.svg" height="32" alt="Español"></a>
-<a href="it.md"><img src="../languages/it.svg" height="32" alt="Italiano"></a>
-<a href="pt.md"><img src="../languages/pt.svg" height="32" alt="Português"></a>
-<a href="ru.md"><img src="../languages/ru.svg" height="32" alt="Русский"></a>
-<a href="pl.md"><img src="../languages/pl.svg" height="32" alt="Polski"></a>
-<a href="ja.md"><img src="../languages/ja.svg" height="32" alt="日本語"></a>
+<a href="../../README.md"><img src="../languages/en.svg" width="10.7%" alt="English"></a><a href="fr.md"><img src="../languages/fr.svg" width="11.34%" alt="Français"></a><a href="de.md"><img src="../languages/de.svg" width="11.25%" alt="Deutsch"></a><a href="es.md"><img src="../languages/es.svg" width="11.07%" alt="Español"></a><a href="it.md"><img src="../languages/it.svg" width="10.79%" alt="Italiano"></a><a href="pt.md"><img src="../languages/pt.svg" width="12.79%" alt="Português"></a><a href="ru.md"><img src="../languages/ru.svg" width="11.43%" alt="Русский"></a><a href="pl.md"><img src="../languages/pl.svg" width="9.7%" alt="Polski"></a><a href="ja.md"><img src="../languages/ja.svg" width="9.89%" alt="日本語"></a>
 
 <br>
 

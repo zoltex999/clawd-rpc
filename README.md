@@ -1,14 +1,6 @@
 <div align="center">
 
-<a href="docs/readme/fr.md"><img src="docs/languages/fr.svg" height="32" alt="Français"></a>
-<a href="docs/readme/de.md"><img src="docs/languages/de.svg" height="32" alt="Deutsch"></a>
-<a href="docs/readme/es.md"><img src="docs/languages/es.svg" height="32" alt="Español"></a>
-<a href="docs/readme/it.md"><img src="docs/languages/it.svg" height="32" alt="Italiano"></a>
-<a href="docs/readme/pt.md"><img src="docs/languages/pt.svg" height="32" alt="Português"></a>
-<a href="docs/readme/ru.md"><img src="docs/languages/ru.svg" height="32" alt="Русский"></a>
-<a href="docs/readme/nl.md"><img src="docs/languages/nl.svg" height="32" alt="Nederlands"></a>
-<a href="docs/readme/pl.md"><img src="docs/languages/pl.svg" height="32" alt="Polski"></a>
-<a href="docs/readme/ja.md"><img src="docs/languages/ja.svg" height="32" alt="日本語"></a>
+<a href="docs/readme/fr.md"><img src="docs/languages/fr.svg" width="11.0%" alt="Français"></a><a href="docs/readme/de.md"><img src="docs/languages/de.svg" width="10.92%" alt="Deutsch"></a><a href="docs/readme/es.md"><img src="docs/languages/es.svg" width="10.74%" alt="Español"></a><a href="docs/readme/it.md"><img src="docs/languages/it.svg" width="10.48%" alt="Italiano"></a><a href="docs/readme/pt.md"><img src="docs/languages/pt.svg" width="12.41%" alt="Português"></a><a href="docs/readme/ru.md"><img src="docs/languages/ru.svg" width="11.09%" alt="Русский"></a><a href="docs/readme/nl.md"><img src="docs/languages/nl.svg" width="13.29%" alt="Nederlands"></a><a href="docs/readme/pl.md"><img src="docs/languages/pl.svg" width="9.42%" alt="Polski"></a><a href="docs/readme/ja.md"><img src="docs/languages/ja.svg" width="9.6%" alt="日本語"></a>
 
 <br>
 
