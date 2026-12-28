@@ -1,0 +1,20 @@
+{
+  "name": "clawd-rp",
+  "version": "1.11.0",
+  "description": "Affiche l'activité de Claude Code sur Discord, avec un GIF de Clawd",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "clawd-rp": "bin/clawd-rp.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "os": [
+    "darwin",
+    "win32"
+  ],
+  "scripts": {
+    "test": "node --test"
+  }
+}

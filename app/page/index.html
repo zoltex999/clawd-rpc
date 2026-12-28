@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr" data-system="__SYSTEM__">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://zoltex.dev; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Clawd RPC</title>
+<style>
+__FONT__
+__CARD_FONT__
+__STYLE__
+</style>
+</head>
+<body class="__BODY__">
+<header>
+  <button type="button" data-action="quit" data-label="close"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+  <button type="button" data-action="minimize" data-label="minimize"><svg viewBox="0 0 12 12"><path d="M1.5 6h9"/></svg></button>
+  <button type="button" data-action="zoom" data-label="zoom"><svg viewBox="0 0 12 12"><path d="M2 5V2h3M10 7v3H7"/></svg></button>
+  <svg id="mascot" viewBox="0 0 17 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fbf2df" d="M2 0h13v4h2v2h-2v4h-1V8h-1v2h-1V8H5v2H4V8H3v2H2V6H0V4h2z"/><path fill="#2c2317" d="M4 2h1v2H4zM12 2h1v2h-1z"/></svg>
+  <h1>Clawd RPC</h1>
+  <i id="edge"></i>
+</header>
+<aside>
+  <div id="panel">
+    <section id="preview" data-label="preview">
+      <p id="head"></p>
+      <div id="card">
+        <img alt="" width="66" height="66">
+        <div>
+          <p>Claude Code</p>
+          <p id="details"></p>
+          <p id="state"></p>
+          <p id="time"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd"/></svg><span></span></p>
+        </div>
+      </div>
+      <div id="links"></div>
+    </section>
+    <div id="activity" class="pill" role="radiogroup" data-label="activity">
+      <label><input type="radio" name="activity" value="playing"><span data-text="playing"></span></label>
+      <label><input type="radio" name="activity" value="listening"><span data-text="listening"></span></label>
+      <label><input type="radio" name="activity" value="watching"><span data-text="watching"></span></label>
+    </div>
+    <div id="parts">
+      <label><span data-text="project"></span><input type="checkbox" role="switch" name="project"></label>
+      <label><span data-text="action"></span><input type="checkbox" role="switch" name="action"></label>
+      <label><span data-text="model"></span><input type="checkbox" role="switch" name="model"></label>
+      <label><span data-text="time"></span><input type="checkbox" role="switch" name="time"></label>
+    </div>
+    <div class="row" data-title="randomHint">
+      <button type="button" class="fold" id="random-fold" aria-expanded="false" aria-controls="random-menu"><span data-text="random"></span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5L12 9l-5.5 5.5"/></svg></button>
+      <input type="checkbox" role="switch" id="random" data-label="random">
+    </div>
+    <div class="menu" id="random-menu" inert>
+      <div>
+        <div class="row">
+          <span data-text="every"></span>
+          <div id="every" class="pill" role="radiogroup" data-label="every">
+            <label><input type="radio" name="every" value="0"><span></span></label>
+            <label><input type="radio" name="every" value="5"><span></span></label>
+            <label><input type="radio" name="every" value="15"><span></span></label>
+            <label><input type="radio" name="every" value="30"><span></span></label>
+          </div>
+        </div>
+        <div id="playlist">
+          <p data-text="playlistHint"></p>
+          <div id="reel" role="group" data-label="playlist"></div>
+          <button type="button" id="clear" data-text="clear"></button>
+        </div>
+      </div>
+    </div>
+    <div class="row" data-title="pauseHint">
+      <span data-text="pause"></span>
+      <div id="pause" class="pill" role="radiogroup" data-label="pause">
+        <label><input type="radio" name="pause" value="0"><span></span></label>
+        <label><input type="radio" name="pause" value="5"><span></span></label>
+        <label><input type="radio" name="pause" value="15"><span></span></label>
+        <label><input type="radio" name="pause" value="30"><span></span></label>
+      </div>
+    </div>
+    <button type="button" class="row fold" id="buttons-fold" aria-expanded="false" aria-controls="buttons-menu"><span data-text="buttons"></span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5L12 9l-5.5 5.5"/></svg></button>
+    <div class="menu" id="buttons-menu" inert>
+      <div>
+        <p data-text="buttonsHint"></p>
+        <div class="link"><input class="field" name="label" maxlength="32" autocomplete="off"><input class="field" name="url" maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="link"><input class="field" name="label" maxlength="32" autocomplete="off"><input class="field" name="url" maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      </div>
+    </div>
+  </div>
+  <div id="presence">
+    <p id="problem" role="alert" hidden></p>
+    <button type="button" class="push main" id="update"><span data-text="update"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5L19.5 7"/></svg></button>
+    <button type="button" id="settings" data-label="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="teeth" d="M9.79 4.00L10.14 1.16L13.86 1.16L14.21 4.00L16.09 4.78L18.35 3.02L20.98 5.65L19.22 7.91L20.00 9.79L22.84 10.14L22.84 13.86L20.00 14.21L19.22 16.09L20.98 18.35L18.35 20.98L16.09 19.22L14.21 20.00L13.86 22.84L10.14 22.84L9.79 20.00L7.91 19.22L5.65 20.98L3.02 18.35L4.78 16.09L4.00 14.21L1.16 13.86L1.16 10.14L4.00 9.79L4.78 7.91L3.02 5.65L5.65 3.02L7.91 4.78z"/><path class="eyes" d="M8.3 9.6a1.1 1.1 0 0 1 2.2 0v3.4a1.1 1.1 0 0 1-2.2 0zM13.5 9.6a1.1 1.1 0 0 1 2.2 0v3.4a1.1 1.1 0 0 1-2.2 0z"/></svg>
+    </button>
+    <button type="button" class="push" id="connect" data-text="connect" disabled></button>
+    <button type="button" class="push" id="disconnect" data-text="disconnect" disabled></button>
+  </div>
+</aside>
+<main>
+  <input id="search" class="field" type="search" autocomplete="off" spellcheck="false">
+  <div id="veil" aria-hidden="true"><i style="--blur: 1px; --from: 85%; --to: 100%"></i><i style="--blur: 2px; --from: 72%; --to: 88%"></i><i style="--blur: 4px; --from: 60%; --to: 76%"></i><i style="--blur: 8px; --from: 46%; --to: 64%"></i><i style="--blur: 14px; --from: 30%; --to: 52%"></i><i></i></div>
+  <div id="gallery"><p id="empty" hidden></p></div>
+</main>
+<dialog id="settings-dialog" aria-labelledby="title">
+  <h2 id="title" data-text="settings"></h2>
+  <fieldset id="languages"><legend data-text="language"></legend></fieldset>
+  <label class="row"><span data-text="startup"></span><input type="checkbox" role="switch" id="startup"></label>
+  <label class="row"><span data-text="compact"></span><input type="checkbox" role="switch" id="compact"></label>
+  <button type="button" class="push" id="close" data-text="close"></button>
+</dialog>
+<script>
+__SCRIPT__
+</script>
+</body>
+</html>

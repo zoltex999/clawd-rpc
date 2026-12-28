@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Clawd RPC Installer</title>
+<style>
+__FONT__
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: grid;
+  grid-template-rows: 210px minmax(0, 1fr);
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background: #fbf2df;
+  color: #2c2317;
+  font: 500 15px/1.4 "SN Pro", system-ui, sans-serif;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#stage {
+  position: relative;
+  overflow: hidden;
+  background: #d97757;
+}
+
+#mascot {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 119px);
+  width: 238px;
+  height: 140px;
+}
+
+.busy #mascot {
+  animation: hop 620ms cubic-bezier(0.3, 0, 0.5, 1) infinite alternate;
+}
+
+@keyframes hop {
+  to {
+    transform: translateY(-26px);
+  }
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 28px 28px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+h1 small {
+  color: #6b5b41;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+p {
+  margin: 8px 0 16px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+#bar {
+  height: 10px;
+  margin-top: auto;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #ecdcb8;
+}
+
+#bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  background: #d97757;
+  transform: translateX(-100%);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button {
+  flex: none;
+  height: 52px;
+  margin-top: auto;
+  border: 0;
+  border-radius: 16px;
+  background: #d97757;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e58a6b;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:focus-visible {
+  outline: 3px solid #2c2317;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="mascot" viewBox="0 0 17 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fbf2df" d="M2 0h13v4h2v2h-2v4h-1V8h-1v2h-1V8H5v2H4V8H3v2H2V6H0V4h2z"/><path fill="#2c2317" d="M4 2h1v2H4zM12 2h1v2h-1z"/></svg>
+</div>
+<main>
+  <h1>Clawd RPC <small>__VERSION__</small></h1>
+  <p id="text" role="status"></p>
+  <div id="bar" hidden><i></i></div>
+  <button type="button"></button>
+</main>
+<script>
+const languages = __LANGUAGES__;
+const progress = { installerFiles: 25, installerClaude: 65, installerApp: 85 };
+const labels = { installerHint: "installerStart", installerDone: "installerOpen" };
+const find = (selector) => document.querySelector(selector);
+const button = find("button");
+const code = navigator.languages.map((tag) => tag.slice(0, 2)).find((tag) => languages[tag]) ?? "en";
+const say = (key, value) => languages[code].text[key].replace("{}", () => value);
+let step = null;
+
+function tell(state) {
+  step = state.step;
+  const done = progress[step];
+  document.body.classList.toggle("busy", Boolean(done));
+  find("#text").textContent = say(step, state.detail);
+  find("#bar").hidden = !done;
+  find("#bar i").style.transform = `translateX(${(done ?? 0) - 100}%)`;
+  button.hidden = Boolean(done);
+  button.textContent = say(labels[step] ?? "installerRetry");
+}
+
+button.addEventListener("click", () => {
+  if (step === "installerDone") {
+    window.ipc.postMessage("open");
+    return;
+  }
+  tell({ step: "installerFiles" });
+  window.ipc.postMessage("install");
+});
+document.addEventListener("contextmenu", (event) => event.preventDefault());
+document.documentElement.lang = code;
+tell({ step: "installerHint" });
+</script>
+</body>
+</html>
