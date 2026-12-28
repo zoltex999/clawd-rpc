@@ -1,82 +1,94 @@
 <div align="center">
 
-<img src="docs/icon.svg" width="96" alt="Icône Clawd RPC">
+<a href="docs/readme/fr.md"><img src="docs/languages/fr.svg" height="32" alt="Français"></a>
+<a href="docs/readme/de.md"><img src="docs/languages/de.svg" height="32" alt="Deutsch"></a>
+<a href="docs/readme/es.md"><img src="docs/languages/es.svg" height="32" alt="Español"></a>
+<a href="docs/readme/it.md"><img src="docs/languages/it.svg" height="32" alt="Italiano"></a>
+<a href="docs/readme/pt.md"><img src="docs/languages/pt.svg" height="32" alt="Português"></a>
+<a href="docs/readme/ru.md"><img src="docs/languages/ru.svg" height="32" alt="Русский"></a>
+<a href="docs/readme/nl.md"><img src="docs/languages/nl.svg" height="32" alt="Nederlands"></a>
+<a href="docs/readme/pl.md"><img src="docs/languages/pl.svg" height="32" alt="Polski"></a>
+<a href="docs/readme/ja.md"><img src="docs/languages/ja.svg" height="32" alt="日本語"></a>
+
+<br>
+
+<img src="docs/icon.svg" width="96" alt="Clawd RPC icon">
 
 # Clawd RPC
 
-**L'activité de Claude Code sur Discord pour macOS et Windows**
+**Claude Code activity on Discord for macOS and Windows**
 
-Affiche le projet, l'action en cours, le modèle et le temps écoulé, et suit chaque session en direct. Sans serveur, sans token Discord : tout se passe sur l'ordinateur.
+Shows the project, the current action, the model and the elapsed time, and follows every session live. No server, no Discord token: everything happens on the computer.
 
 ![Version](https://img.shields.io/badge/version-1.11.0-D97757)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Windows 10+](https://img.shields.io/badge/Windows-10%2B-0078D4)
 ![Rust](https://img.shields.io/badge/Rust-2024-B7410E?logo=rust&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22%2B-5FA04E?logo=nodedotjs&logoColor=white)
-[![Licence](https://img.shields.io/badge/licence-PolyForm%20NC-lightgrey)](LICENSE.md)
+[![License](https://img.shields.io/badge/license-PolyForm%20NC-lightgrey)](LICENSE.md)
 
 <br>
-<a href="https://github.com/zoltex999/clawd-rpc/releases/latest"><img src="docs/install-mac.svg" width="300" alt="Installer sur Mac"></a>
-<a href="https://github.com/zoltex999/clawd-rpc/releases/latest"><img src="docs/install-windows.svg" width="300" alt="Installer sur Windows"></a>
-<br>
+<a href="https://github.com/zoltex999/clawd-rpc/releases/latest"><img src="docs/buttons/mac-en.svg" height="54" alt="Install on Mac"></a>
+<a href="https://github.com/zoltex999/clawd-rpc/releases/latest"><img src="docs/buttons/windows-en.svg" height="54" alt="Install on Windows"></a>
+<br><br>
 
-<img src="docs/screenshot.png" width="100%" alt="La fenêtre de Clawd RPC : aperçu de la carte Discord et réglages à gauche, bibliothèque de GIF de Clawd à droite">
+<img src="docs/screenshots/en.webp" width="100%" alt="The Clawd RPC window: Discord card preview and settings on the left, Clawd GIF gallery on the right">
 
 </div>
 
 ---
 
-## Fonctionnalités
+## Features
 
 <table>
-<tr><td width="56" align="center"><img src="docs/icons/library.svg" width="32" alt=""></td><td><b>65 GIF de Clawd</b><br>Peinture rupestre, écusson brodé, laine tricotée, feu de camp… Une recherche retrouve un GIF par son nom.</td></tr>
-<tr><td width="56" align="center"><img src="docs/icons/card.svg" width="32" alt=""></td><td><b>Carte au choix</b><br>Projet, action en cours, modèle et temps écoulé s'affichent ou se cachent un par un, avec un aperçu fidèle avant l'envoi.</td></tr>
-<tr><td width="56" align="center"><img src="docs/icons/activity.svg" width="32" alt=""></td><td><b>Type d'activité</b><br>Joue, Écoute ou Regarde, avec les mêmes icônes que Discord sur Mac.</td></tr>
-<tr><td width="56" align="center"><img src="docs/icons/link.svg" width="32" alt=""></td><td><b>Boutons</b><br>Jusqu'à deux boutons avec un texte et un lien. Discord ne les montre qu'aux autres, jamais à la personne qui les met.</td></tr>
-<tr><td width="56" align="center"><img src="docs/icons/random.svg" width="32" alt=""></td><td><b>GIF au hasard</b><br>Le GIF change à chaque session de Claude Code, ou toutes les 5, 15 ou 30 minutes, parmi toute la bibliothèque ou une playlist.</td></tr>
-<tr><td width="56" align="center"><img src="docs/icons/pause.svg" width="32" alt=""></td><td><b>Pause auto</b><br>La carte disparaît après 5, 15 ou 30 minutes sans activité et revient à la prochaine action.</td></tr>
-<tr><td width="56" align="center"><img src="docs/icons/hidden.svg" width="32" alt=""></td><td><b>Projets masqués</b><br>Le nom d'un projet peut être remplacé par « Projet privé », sous-dossiers compris.</td></tr>
-<tr><td width="56" align="center"><img src="docs/icons/compact.svg" width="32" alt=""></td><td><b>App réduite</b><br>Une petite fenêtre d'une colonne, avec les GIF en bande. L'app peut aussi s'ouvrir au démarrage.</td></tr>
-<tr><td width="56" align="center"><img src="docs/icons/globe.svg" width="32" alt=""></td><td><b>Dix langues</b><br>Français, anglais, allemand, espagnol, italien, portugais, russe, néerlandais, polonais et japonais.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/library.svg" width="32" alt=""></td><td><b>65 Clawd GIFs</b><br>Cave painting, embroidered patch, knitted wool, campfire… Search finds a GIF by its name.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/card.svg" width="32" alt=""></td><td><b>Your card, your choice</b><br>Project, current action, model and elapsed time can be shown or hidden one by one, with a faithful preview before anything is sent.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/activity.svg" width="32" alt=""></td><td><b>Activity type</b><br>Playing, Listening or Watching, with the same icons as Discord on Mac.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/link.svg" width="32" alt=""></td><td><b>Buttons</b><br>Up to two buttons with a text and a link. Discord only shows them to other people, never to the person who sets them.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/random.svg" width="32" alt=""></td><td><b>Random GIF</b><br>The GIF changes with each Claude Code session, or every 5, 15 or 30 minutes, from the whole gallery or a playlist.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/pause.svg" width="32" alt=""></td><td><b>Auto-hide</b><br>The card disappears after 5, 15 or 30 minutes without activity and comes back with the next action.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/hidden.svg" width="32" alt=""></td><td><b>Hidden projects</b><br>A project's name can be replaced with “Private project”, subfolders included.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/compact.svg" width="32" alt=""></td><td><b>Compact app</b><br>A small single-column window with the GIFs in a strip. The app can also open at startup.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/globe.svg" width="32" alt=""></td><td><b>Ten languages</b><br>English, French, German, Spanish, Italian, Portuguese, Russian, Dutch, Polish and Japanese.</td></tr>
 </table>
 
-## Confidentialité
+## Privacy
 
 <img src="docs/icons/lock.svg" width="32" alt="" align="left">
 
-Aucun serveur, aucune publicité et aucune télémétrie. Les messages, le contenu des outils et les réponses de Claude ne sont jamais transmis, enregistrés ni affichés. Le seul appel réseau charge les GIF depuis zoltex.dev ; la carte passe par l'app Discord ouverte sur l'ordinateur. Les réglages restent dans `~/.clawd-rp`.
+No server, no ads and no telemetry. Messages, tool contents and Claude's replies are never sent, saved or displayed. The only network request loads the GIFs from zoltex.dev; the card goes through the Discord app open on the computer. Settings stay in `~/.clawd-rp`.
 
 ## Installation
 
-Il faut Discord et Claude Code. L'installeur apporte tout le reste, sans droits d'administrateur : l'app, l'outil, sa propre copie de Node.js et, sur Windows, WebView2 s'il manque.
+Discord and Claude Code are required. The installer brings everything else, without administrator rights: the app, the tool, its own copy of Node.js and, on Windows, WebView2 if it is missing.
 
-**macOS** (puce Apple) : télécharger [Clawd-RPC-Installer-Mac.zip](https://github.com/zoltex999/clawd-rpc/releases/latest/download/Clawd-RPC-Installer-Mac.zip), le dézipper, ouvrir `Clawd RPC Installer` et cliquer sur Installer. L'app va dans Applications.
+**macOS** (Apple silicon): download [Clawd-RPC-Installer-Mac.zip](https://github.com/zoltex999/clawd-rpc/releases/latest/download/Clawd-RPC-Installer-Mac.zip), unzip it, open `Clawd RPC Installer` and click Install. The app goes to Applications.
 
-**Windows** : télécharger [Clawd-RPC-Installer-Windows.exe](https://github.com/zoltex999/clawd-rpc/releases/latest/download/Clawd-RPC-Installer-Windows.exe), l'ouvrir et cliquer sur Installer. L'app se retrouve dans le menu Démarrer.
+**Windows**: download [Clawd-RPC-Installer-Windows.exe](https://github.com/zoltex999/clawd-rpc/releases/latest/download/Clawd-RPC-Installer-Windows.exe), open it and click Install. The app appears in the Start menu.
 
-L'installeur n'est pas signé. Si Windows avertit, cliquer sur « Informations complémentaires », puis « Exécuter quand même ». Si macOS le bloque, l'autoriser dans Réglages Système, « Confidentialité et sécurité ».
+The installer is not signed. If Windows shows a warning, click “More info”, then “Run anyway”. If macOS blocks it, allow it in System Settings, “Privacy & Security”.
 
-L'installation ajoute ses hooks à `~/.claude/settings.json` après en avoir fait une copie, et crée la commande `clawd-rp`. Une nouvelle version s'installe par-dessus la précédente, sans perte des réglages. L'app ne se met jamais à jour automatiquement.
+Installation adds its hooks to `~/.claude/settings.json` after making a copy of it, and creates the `clawd-rp` command. A new version installs over the previous one without losing the settings. The app never updates itself.
 
-Si la carte n'apparaît pas, activer le partage de l'activité dans les paramètres de Discord, puis regarder `clawd-rp status`.
+If the card does not appear, turn on activity sharing in Discord's settings, then check `clawd-rp status`.
 
-## Commandes
+## Commands
 
-| Commande | Effet |
+| Command | Effect |
 | --- | --- |
-| `clawd-rp gif` | ouvre la bibliothèque dans le navigateur |
-| `clawd-rp gif <id>` | choisit un GIF |
-| `clawd-rp hide [dossier]` | masque le nom d'un projet |
-| `clawd-rp show [dossier]` | affiche de nouveau ce nom |
-| `clawd-rp status` | montre l'état de Discord, des sessions et de la carte |
-| `clawd-rp stop` | efface la carte jusqu'à la prochaine action de Claude Code |
-| `clawd-rp uninstall` | retire l'outil et ses hooks, garde les réglages |
+| `clawd-rp gif` | opens the gallery in the browser |
+| `clawd-rp gif <id>` | chooses a GIF |
+| `clawd-rp hide [folder]` | hides a project's name |
+| `clawd-rp show [folder]` | shows that name again |
+| `clawd-rp status` | shows the state of Discord, the sessions and the card |
+| `clawd-rp stop` | clears the card until Claude Code's next action |
+| `clawd-rp uninstall` | removes the tool and its hooks, keeps the settings |
 
-Pour tout enlever, lancer `clawd-rp uninstall`, puis supprimer l'app. Sur Windows, elle est dans `%LOCALAPPDATA%\Programs\Clawd RPC`, et il reste aussi le raccourci du menu Démarrer et le dossier `node-26.15.1` de `%USERPROFILE%\.clawd-rp`.
+To remove everything, run `clawd-rp uninstall`, then delete the app. On Windows it is in `%LOCALAPPDATA%\Programs\Clawd RPC`, and the Start menu shortcut and the `node-26.15.1` folder in `%USERPROFILE%\.clawd-rp` also remain.
 
-## Compilation
+## Building
 
-Prérequis : macOS 14 ou Windows 10, Node.js 22 et Rust.
+Requirements: macOS 14 or Windows 10, Node.js 22 and Rust.
 
 ```sh
 app/build-installer.sh
@@ -86,23 +98,23 @@ app/build-installer.sh
 powershell -ExecutionPolicy Bypass -File app\build-installer.ps1
 ```
 
-Le résultat est dans `app/target`. `app/build.sh` et `app/build.ps1` construisent l'app seule ; l'outil s'installe alors avec `node bin/clawd-rp.js install --app-id <id>`.
+The result is in `app/target`. `app/build.sh` and `app/build.ps1` build the app alone; the tool is then installed with `node bin/clawd-rp.js install --app-id <id>`.
 
 ```sh
 node --test
 cargo test --manifest-path app/Cargo.toml
 ```
 
-Les tests utilisent un faux Discord et un dossier personnel temporaire : ils ne touchent ni à Discord ni aux réglages. `src` et `bin` contiennent l'outil, `app` contient l'app, et `shared` contient les GIF, les textes et la police utilisés par les deux. GitHub Actions rejoue les tests sur Windows et y construit l'app ; [les différences entre Mac et Windows](docs/windows.md) sont décrites à part.
+The tests use a fake Discord and a temporary home folder: they touch neither Discord nor the settings. `src` and `bin` contain the tool, `app` contains the app, and `shared` contains the GIFs, texts and font used by both. GitHub Actions runs the tests again on Windows and builds the app there; [the differences between Mac and Windows](docs/windows.md) are described separately.
 
-## Stack technique
+## Tech stack
 
-Rust, tao, wry, Node.js sans dépendance, hooks de Claude Code, Discord IPC.
+Rust, tao, wry, Node.js without dependencies, Claude Code hooks, Discord IPC.
 
-## Licences
+## Licenses
 
-Code source sous [PolyForm Noncommercial 1.0.0](LICENSE.md) : utilisation, modification et redistribution libres, à l'exclusion de tout usage commercial. Copyright Zoltex.
+Source code under [PolyForm Noncommercial 1.0.0](LICENSE.md): free to use, modify and redistribute, except for any commercial use. Copyright Zoltex.
 
-Polices [SN Pro, Hanken Grotesk et Overpass Mono](licenses/fonts.txt) sous SIL Open Font License 1.1. Icônes de secours [Material Design](licenses/material-icons.txt) sous licence Apache 2.0. L'app et l'installeur contiennent des [bibliothèques Rust](licenses/rust.txt), chacune sous sa propre licence. Les icônes de Discord ne sont pas dans ce dépôt : l'app les lit dans le cache de Discord sur Mac, et montre les icônes de secours sur Windows.
+[SN Pro, Hanken Grotesk and Overpass Mono](licenses/fonts.txt) fonts under the SIL Open Font License 1.1. [Material Design](licenses/material-icons.txt) fallback icons under the Apache 2.0 license. The app and the installer contain [Rust libraries](licenses/rust.txt), each under its own license. Discord's icons are not in this repository: the app reads them from Discord's cache on Mac, and shows the fallback icons on Windows.
 
-Clawd et Claude appartiennent à Anthropic. Les GIF et l'icône sont des créations de fan non officielles, que la licence du code ne couvre pas. L'idée de six GIF vient de [Claude-Mascot-Style-Gallery](https://github.com/henrik-thevibe/Claude-Mascot-Style-Gallery). Discord est une marque de Discord Inc. Ce projet n'a aucun lien avec Anthropic ni Discord.
+Clawd and Claude belong to Anthropic. The GIFs and the icon are unofficial fan creations, which the code license does not cover. The idea for six GIFs comes from [Claude-Mascot-Style-Gallery](https://github.com/henrik-thevibe/Claude-Mascot-Style-Gallery). Discord is a trademark of Discord Inc. This project is not affiliated with Anthropic or Discord.

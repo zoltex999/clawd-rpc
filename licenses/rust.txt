@@ -1,5 +1,5 @@
-Clawd RPC et son installeur contiennent les bibliothèques ci-dessous.
-Le code source de chacune est sur https://crates.io, sous le nom et la version indiqués.
+Clawd RPC and its installer contain the libraries below.
+The source code of each one is on https://crates.io, under the name and version shown.
 
 ========================================================================
 bitflags 2.13.2
@@ -2407,7 +2407,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ========================================================================
-Bibliothèque standard de Rust
+Rust standard library
 ========================================================================
 
 Copyright (c) The Rust Project Contributors

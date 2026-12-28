@@ -1,35 +1,35 @@
-# Clawd RPC sur Windows
+# Clawd RPC on Windows
 
-L'outil et l'app viennent du même code que sur Mac. Cette page décrit ce qui change.
+The tool and the app come from the same code as on Mac. This page describes what changes.
 
-## Outil
+## Tool
 
-`src/system.js` contient presque tout ce qui dépend du système.
+`src/system.js` contains almost everything that depends on the system.
 
 | | Mac | Windows |
 | --- | --- | --- |
-| Démon | socket `~/.clawd-rp/daemon.sock` | canal nommé `\\.\pipe\clawd-rp-<dossier personnel>` |
-| Un seul démon | inode de la socket | Windows refuse un second canal du même nom |
-| Discord | `discord-ipc-0` à `9` dans le dossier temporaire | `\\.\pipe\discord-ipc-0` à `9` |
-| Commande | lien dans `/opt/homebrew/bin`, ou `~/.local/bin` sans Homebrew | `clawd-rp.cmd` dans `%LOCALAPPDATA%\Microsoft\WindowsApps` |
-| Session de Claude Code | processus parent, cherché derrière un shell avec `ps` | processus parent, car Claude Code lance le hook sans shell |
+| Daemon | socket `~/.clawd-rp/daemon.sock` | named pipe `\\.\pipe\clawd-rp-<home folder>` |
+| Single daemon | inode of the socket | Windows refuses a second pipe with the same name |
+| Discord | `discord-ipc-0` to `9` in the temporary folder | `\\.\pipe\discord-ipc-0` to `9` |
+| Command | link in `/opt/homebrew/bin`, or `~/.local/bin` without Homebrew | `clawd-rp.cmd` in `%LOCALAPPDATA%\Microsoft\WindowsApps` |
+| Claude Code session | parent process, searched for behind a shell with `ps` | parent process, because Claude Code runs the hook without a shell |
 
 ## App
 
 | | Mac | Windows |
 | --- | --- | --- |
-| Page | WebKit | WebView2, déjà présent sur Windows 11 et presque tous les Windows 10 |
-| Boutons de la fenêtre | à gauche, raccourcis avec Cmd | à droite, raccourcis avec Ctrl |
-| Ouverture au démarrage | `SMAppService` | clé `Run` du registre, pour ce compte seulement |
-| Icônes de l'activité | lues dans le cache de Discord | icônes de secours : Windows ne sait pas décompresser ce cache |
-| Données de la page | gérées par macOS | `%LOCALAPPDATA%\Clawd RPC` |
+| Page | WebKit | WebView2, already present on Windows 11 and almost every Windows 10 |
+| Window buttons | on the left, shortcuts with Cmd | on the right, shortcuts with Ctrl |
+| Open at startup | `SMAppService` | `Run` registry key, for this account only |
+| Activity icons | read from Discord's cache | fallback icons: Windows cannot decompress this cache |
+| Page data | managed by macOS | `%LOCALAPPDATA%\Clawd RPC` |
 
-## Vérifications
+## Checks
 
-À chaque envoi sur GitHub, une machine Windows lance tous les tests et construit l'app. Il essaie aussi l'installation complète dans un dossier personnel temporaire. Le workflow garde `Clawd RPC Installer.exe`.
+On each push to GitHub, a Windows machine runs all the tests and builds the app. It also tries the full installation in a temporary home folder. The workflow keeps `Clawd RPC Installer.exe`.
 
-## Limites
+## Limits
 
-- L'installeur et l'app ne sont pas signés : SmartScreen peut avertir au premier lancement.
-- Claude Code lancé dans WSL n'est pas suivi : ses hooks tournent sous Linux.
-- Sur un PC partagé, un programme d'un autre compte peut prendre le nom du canal quand le démon est arrêté. Il recevrait alors le dossier du projet, le modèle et le nom de l'outil utilisé, jamais les messages ni le contenu des outils.
+- The installer and the app are not signed: SmartScreen may show a warning at first launch.
+- Claude Code running in WSL is not followed: its hooks run on Linux.
+- On a shared PC, a program from another account can take the pipe's name while the daemon is stopped. It would then receive the project folder, the model and the name of the tool in use, never the messages or the tool contents.

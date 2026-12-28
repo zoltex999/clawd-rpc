@@ -7,7 +7,7 @@ $sum = "d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e"
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $archive = "target/$node.zip"
 if (-not (Test-Path $archive)) { Invoke-WebRequest "https://nodejs.org/dist/v26.15.1/$node.zip" -OutFile $archive -UseBasicParsing }
-if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $sum) { throw "Node.js : somme SHA-256 inattendue" }
+if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $sum) { throw "Node.js: unexpected SHA-256 checksum" }
 $webview = "target/webview2.exe"
 if (-not (Test-Path $webview)) { Invoke-WebRequest "https://go.microsoft.com/fwlink/p/?LinkId=2124703" -OutFile $webview -UseBasicParsing }
 $signature = Get-AuthenticodeSignature $webview
@@ -29,4 +29,4 @@ if ($Test) {
 cargo build --release --locked --target-dir target --features installer --bin clawd-installer
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 Copy-Item target/release/clawd-installer.exe "target/Clawd RPC Installer.exe"
-Write-Output "Installeur : $PWD\target\Clawd RPC Installer.exe"
+Write-Output "Installer: $PWD\target\Clawd RPC Installer.exe"
