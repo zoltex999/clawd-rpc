@@ -12,7 +12,7 @@ const DAEMON_TIMEOUT = 2000;
 const MAX_BUTTONS = 2;
 const DELAYS = [0, 5, 15, 30];
 const DEFAULT_ACTIVITY = "playing";
-const SHOW = { project: true, action: true, model: true, time: true };
+const SHOW = { project: true, sessions: true, action: true, model: true, time: true };
 
 export function runtimePath(...parts) {
   return path.join(os.homedir(), ".clawd-rp", ...parts);
@@ -45,6 +45,7 @@ export function readConfig() {
       every: 0,
       playlist: [],
       pause: 0,
+      session: null,
       compact: false,
       connected: true,
       language: DEFAULT_LANGUAGE,
@@ -74,6 +75,7 @@ export function readConfig() {
     every: DELAYS.includes(data.every) ? data.every : 0,
     playlist: Array.isArray(data.playlist) ? [...new Set(data.playlist.filter(isGif))] : [],
     pause: DELAYS.includes(data.pause) ? data.pause : 0,
+    session: typeof data.session === "string" ? data.session : null,
     compact: data.compact === true,
     connected,
     language,

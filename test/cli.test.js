@@ -75,7 +75,7 @@ describe("commande", { concurrency: true }, () => {
     const show = { project: false, action: false, model: false };
     const sandbox = makeSandbox(t, { applicationId: APPLICATION_ID, gif: "campfire", hidden: [], show });
     await cli(sandbox, ["gif", "pinata"]);
-    assert.deepEqual(config(sandbox).show, { project: false, action: false, model: false, time: true });
+    assert.deepEqual(config(sandbox).show, { project: false, sessions: true, action: false, model: false, time: true });
     startDaemon(t, sandbox);
     await ready(sandbox);
     const event = { event: "UserPromptSubmit", session_id: "s", cwd: sandbox.base, pid: process.pid, time: Date.now() };

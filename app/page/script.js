@@ -28,13 +28,14 @@ const update = find("#update");
 const folds = [...document.querySelectorAll(".fold")];
 const randomFold = find("#random-fold");
 const reel = find("#reel");
+const removal = find("#uninstall-dialog");
 const links = [...document.querySelectorAll(".link")];
 const random = find("#random");
 const startup = find("#startup");
 const compact = find("#compact");
 const pauses = [...document.querySelectorAll("#pause input")];
 const rhythms = [...document.querySelectorAll("#every input")];
-const parts = [...document.querySelectorAll("#parts input")];
+const parts = [...document.querySelectorAll("#parts input, #sessions-menu [name=sessions]")];
 const urls = new Map();
 const opened = Date.now();
 let language = null;
@@ -49,8 +50,8 @@ const send = (message) => window.ipc.postMessage(JSON.stringify(message));
 const simplify = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const say = (key, value) => languages[language].text[key].replace("{}", () => value);
 const pad = (buttons) => [0, 1].map((index) => ({ label: "", url: "", ...buttons[index] }));
-const pick = ({ gif, show, activity, buttons, random, every, playlist, pause }) =>
-  structuredClone({ gif, show, activity, buttons: pad(buttons), random, every, playlist, pause });
+const pick = ({ gif, show, activity, buttons, random, every, playlist, pause, session }) =>
+  structuredClone({ gif, show, activity, buttons: pad(buttons), random, every, playlist, pause, session });
 const isChanged = () => JSON.stringify(draft) !== JSON.stringify(pick(saved));
 
 function edit(change) {
@@ -144,9 +145,15 @@ function tellTime() {
   find("#time span").textContent = clock;
 }
 
-function explain({ discord, session, sessions }) {
+function shownSession() {
+  const { sessions } = latest.status;
+  return sessions.find(({ id }) => id === draft.session) ?? sessions[0];
+}
+
+function explain({ discord, sessions }) {
+  const session = shownSession();
   if (!saved.connected) return "disconnected";
-  if (!sessions) return "noSession";
+  if (!sessions.length) return "noSession";
   if (session?.paused) return "paused";
   return discord ? null : "discordClosed";
 }
@@ -188,10 +195,41 @@ function showPlaylist() {
   for (const item of reel.children) item.title = item.ariaLabel = languages[language].gifs[item.dataset.id];
 }
 
+function addSession(id) {
+  const label = document.createElement("label");
+  const input = document.createElement("input");
+  label.dataset.id = id;
+  input.type = "radio";
+  input.name = "session";
+  input.addEventListener("change", () => edit((next) => (next.session = id || null)));
+  label.append(input, document.createElement("span"), document.createElement("span"));
+  return label;
+}
+
+function showSessions() {
+  const { sessions } = latest.status;
+  const chosen = sessions.find(({ id }) => id === draft.session);
+  const clock = new Intl.DateTimeFormat(language, { hour: "2-digit", minute: "2-digit" });
+  const list = find("#sessions");
+  const rows = new Map([...list.children].map((row) => [row.dataset.id, row]));
+  const choices = [{ id: "", project: say("automatic") }, ...sessions.toSorted((one, other) => one.start - other.start)];
+  find("#shown").textContent = chosen?.project ?? say("automatic");
+  choices.forEach(({ id, project, action, start }, index) => {
+    const row = rows.get(id) ?? addSession(id);
+    const [input, name, detail] = row.children;
+    name.textContent = project;
+    detail.textContent = id && `${action} · ${clock.format(start)}`;
+    if (list.children[index] !== row) list.insertBefore(row, list.children[index] ?? null);
+    input.checked = id === (chosen?.id ?? "");
+    rows.delete(id);
+  });
+  for (const row of rows.values()) row.remove();
+}
+
 function render() {
   const { gif, show, activity: type, buttons } = draft;
   const { status } = latest;
-  const session = status.session ?? {
+  const session = shownSession() ?? {
     project: say("exampleProject"),
     action: say("read"),
     model: "Opus 5.6",
@@ -199,11 +237,14 @@ function render() {
     gif: exampleGif,
   };
   const activity = [show.action && session.action, show.model && session.model].filter(Boolean).join(" · ");
-  const [details = "", state = ""] = [show.project && session.project, activity].filter(Boolean);
+  const count = show.sessions && status.sessions.length > 1 && say("sessionCount", status.sessions.length);
+  const place = [show.project && session.project, count].filter(Boolean).join(" · ");
+  const [details = "", state = ""] = [place, activity].filter(Boolean);
   const { playlist } = draft;
   const turning = playlist.length && !playlist.includes(session.gif) ? playlist[0] : session.gif;
   markGifs(draft.random ? playlist : [gif], draft.random ? turning : gif);
   showPlaylist();
+  showSessions();
   for (const input of pauses) input.checked = Number(input.value) === draft.pause;
   for (const part of parts) part.checked = show[part.name];
   for (const input of document.querySelectorAll("#activity input")) input.checked = input.value === type;
@@ -254,7 +295,19 @@ function reveal() {
   }
 }
 
+function sayGoodbye() {
+  find("#uninstall-hint").textContent = say("uninstalled");
+  find("#confirm").hidden = true;
+  find("#cancel").textContent = say("close");
+  find("#cancel").disabled = false;
+  find("#cancel").focus();
+}
+
 function receive(state) {
+  if (state.isRemoved) {
+    sayGoodbye();
+    return;
+  }
   const { settings, error } = state;
   if (document.body.classList.contains("loading")) reveal();
   translate(settings?.language ?? language ?? "fr");
@@ -273,7 +326,10 @@ function receive(state) {
   startup.checked = state.startup;
   Object.assign(icons, state.icons);
   shrink(settings.compact);
-  if (error) dialog.close();
+  if (error) {
+    dialog.close();
+    removal.close();
+  }
   showFields();
   render();
   if (!isFirst) return;
@@ -369,7 +425,9 @@ function checkButtons() {
   return buttons.filter(({ label }) => label);
 }
 
-find("#buttons-fold").addEventListener("click", ({ currentTarget: fold }) => unfold(fold, fold.ariaExpanded !== "true"));
+for (const id of ["buttons-fold", "sessions-fold"]) {
+  find(`#${id}`).addEventListener("click", ({ currentTarget: fold }) => unfold(fold, fold.ariaExpanded !== "true"));
+}
 
 for (const menu of document.querySelectorAll(".menu")) {
   menu.addEventListener("transitionend", (event) => {
@@ -405,6 +463,27 @@ for (const id of ["connect", "disconnect"]) {
 find("#close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
+});
+
+find("#uninstall").addEventListener("click", () => {
+  dialog.close();
+  for (const id of ["cancel", "confirm"]) find(`#${id}`).disabled = false;
+  removal.showModal();
+  find("#cancel").focus();
+});
+
+find("#cancel").addEventListener("click", () => {
+  if (find("#confirm").hidden) send({ type: "quit" });
+  else removal.close();
+});
+
+find("#confirm").addEventListener("click", () => {
+  for (const id of ["cancel", "confirm"]) find(`#${id}`).disabled = true;
+  send({ type: "uninstall" });
+});
+
+removal.addEventListener("cancel", (event) => {
+  if (find("#cancel").disabled || find("#confirm").hidden) event.preventDefault();
 });
 
 search.addEventListener("input", filter);

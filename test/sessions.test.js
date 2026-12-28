@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { GIFS, isGif } from "../src/gifs.js";
-import { applyEvent, buildCard, changeGifs, createStore, describeSession, shouldExit, tick } from "../src/sessions.js";
+import { applyEvent, buildCard, changeGifs, createStore, describeSessions, shouldExit, tick } from "../src/sessions.js";
 
 const START = 1_800_000_000_000;
 const MINUTE = 60_000;
@@ -15,7 +15,8 @@ const context = {
   every: 0,
   playlist: [],
   pause: 0,
-  show: { project: true, action: true, model: true, time: true },
+  session: null,
+  show: { project: true, sessions: true, action: true, model: true, time: true },
   resolveProject: (cwd) => ({ name: cwd.slice(1), root: cwd, cwd }),
 };
 
@@ -176,10 +177,10 @@ test("la session la plus récente gagne, l'autre revient quand elle finit", () =
   s.send("UserPromptSubmit");
   s.at(10);
   s.send("PreToolUse", { session_id: "s2", cwd: "/beta", tool_name: "Edit" });
-  assert.equal(s.details(), "beta");
+  assert.equal(s.details(), "beta · 2 sessions");
   s.at(20);
   s.send("PreToolUse", { tool_name: "Bash" });
-  assert.equal(s.details(), "alpha");
+  assert.equal(s.details(), "alpha · 2 sessions");
   s.at(30);
   s.send("SessionEnd");
   assert.equal(s.details(), "beta");
@@ -307,10 +308,10 @@ test("la carte suit la langue choisie", () => {
 
 test("la session décrite garde tout, même ce que la carte cache", () => {
   const s = scenario();
-  assert.equal(describeSession(s.store, context), null);
+  assert.deepEqual(describeSessions(s.store, context), []);
   s.send("UserPromptSubmit");
-  const { gif, ...session } = describeSession(s.store, { ...context, show: { project: false } }, START);
-  assert.deepEqual(session, { project: "alpha", action: "Réfléchit", model: "Opus 5.6", start: START, paused: false });
+  const [{ gif, ...session }] = describeSessions(s.store, { ...context, show: { project: false } }, START);
+  assert.deepEqual(session, { id: "s1", project: "alpha", action: "Réfléchit", model: "Opus 5.6", start: START, paused: false });
   assert.ok(isGif(gif));
 });
 
@@ -347,7 +348,7 @@ function turns(settings, count, step = 5 * MINUTE) {
   s.send("SessionStart");
   return Array.from({ length: count }, (_, index) => {
     changeGifs(s.store, { ...context, random: true, ...settings }, START + index * step);
-    return describeSession(s.store, context, START).gif;
+    return describeSessions(s.store, context, START)[0].gif;
   });
 }
 
@@ -397,7 +398,7 @@ test("la pause automatique cache la carte et la prochaine action la ramène", ()
   assert.equal(s.state({ pause: 5 }), null);
   assert.equal(s.state({ pause: 15 }), "En pause · Opus 5.6");
   assert.equal(s.state(), "En pause · Opus 5.6");
-  assert.equal(describeSession(s.store, { ...context, pause: 5 }, START + 5 * MINUTE).paused, true);
+  assert.equal(describeSessions(s.store, { ...context, pause: 5 }, START + 5 * MINUTE)[0].paused, true);
   s.send("UserPromptSubmit");
   assert.equal(s.state({ pause: 5 }), "Réfléchit · Opus 5.6");
 });
@@ -419,4 +420,53 @@ test("la pause d'une session laisse la place à celle qui travaille", () => {
   s.tick();
   assert.equal(s.state({ pause: 15 }), "En pause · Opus 5.6");
   assert.equal(s.state({ pause: 5 }), "Lance une commande · Opus 5.6");
+});
+
+function twoSessions() {
+  const s = scenario();
+  s.send("PreToolUse", { tool_name: "Edit" });
+  s.at(1000);
+  s.send("PreToolUse", { session_id: "s2", cwd: "/beta", tool_name: "Bash" });
+  return s;
+}
+
+test("le nombre de sessions s'ajoute à partir de deux, sauf si le réglage le retire", () => {
+  const s = twoSessions();
+  assert.equal(s.details(), "beta · 2 sessions");
+  const card = (show, language = "fr") => buildCard(s.store, { ...context, language, show: { ...context.show, ...show } });
+  assert.equal(card({ sessions: false }).details, "beta");
+  assert.equal(card({ project: false }).details, "2 sessions");
+  assert.equal(card({ project: false }).state, "Lance une commande · Opus 5.6");
+  assert.equal(card({}, "ru").details, "beta · Сессий: 2");
+  s.at(2000);
+  s.send("SessionEnd", { session_id: "s2" });
+  assert.equal(s.details(), "alpha");
+});
+
+test("la session choisie reste sur la carte, puis la plus récente revient quand elle se ferme", () => {
+  const s = twoSessions();
+  const details = (session) => buildCard(s.store, { ...context, session }).details;
+  assert.equal(details("s1"), "alpha · 2 sessions");
+  assert.equal(details("inconnue"), "beta · 2 sessions");
+  s.at(3000);
+  s.send("PostToolUse", { session_id: "s2", cwd: "/beta" });
+  assert.equal(details("s1"), "alpha · 2 sessions");
+  s.send("SessionEnd");
+  assert.equal(details("s1"), "beta");
+});
+
+test("une session choisie et inactive suit la pause automatique", () => {
+  const s = scenario();
+  s.send("Stop");
+  s.at(6 * MINUTE);
+  s.send("PreToolUse", { session_id: "s2", cwd: "/beta", tool_name: "Edit" });
+  assert.equal(s.state({ pause: 5 }), "Écrit du code · Opus 5.6");
+  assert.equal(s.state({ pause: 5, session: "s1" }), null);
+});
+
+test("la liste des sessions commence par celle que le mode automatique montre", () => {
+  const s = twoSessions();
+  const list = (settings) => describeSessions(s.store, { ...context, ...settings }, START + 1000).map(({ id, project }) => [id, project]);
+  assert.deepEqual(list(), [["s2", "beta"], ["s1", "alpha"]]);
+  assert.deepEqual(list({ session: "s1", hidden: ["/beta"] }), [["s2", "Projet privé"], ["s1", "alpha"]]);
 });

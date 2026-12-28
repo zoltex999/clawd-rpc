@@ -45,6 +45,13 @@ __STYLE__
       <label><span data-text="model"></span><input type="checkbox" role="switch" name="model"></label>
       <label><span data-text="time"></span><input type="checkbox" role="switch" name="time"></label>
     </div>
+    <button type="button" class="row fold" id="sessions-fold" aria-expanded="false" aria-controls="sessions-menu"><span data-text="session"></span><em id="shown"></em><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5L12 9l-5.5 5.5"/></svg></button>
+    <div class="menu" id="sessions-menu" inert>
+      <div>
+        <div id="sessions" role="radiogroup" data-label="session"></div>
+        <label class="row"><span data-text="showCount"></span><input type="checkbox" role="switch" name="sessions"></label>
+      </div>
+    </div>
     <div class="row" data-title="randomHint">
       <button type="button" class="fold" id="random-fold" aria-expanded="false" aria-controls="random-menu"><span data-text="random"></span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 3.5L12 9l-5.5 5.5"/></svg></button>
       <input type="checkbox" role="switch" id="random" data-label="random">
@@ -105,7 +112,16 @@ __STYLE__
   <fieldset id="languages"><legend data-text="language"></legend></fieldset>
   <label class="row"><span data-text="startup"></span><input type="checkbox" role="switch" id="startup"></label>
   <label class="row"><span data-text="compact"></span><input type="checkbox" role="switch" id="compact"></label>
+  <button type="button" id="uninstall" data-text="uninstall"></button>
   <button type="button" class="push" id="close" data-text="close"></button>
+</dialog>
+<dialog id="uninstall-dialog" aria-labelledby="uninstall-title" aria-describedby="uninstall-hint">
+  <h2 id="uninstall-title" data-text="uninstall"></h2>
+  <p id="uninstall-hint" data-text="uninstallHint"></p>
+  <div class="pair">
+    <button type="button" class="push" id="cancel" data-text="cancel"></button>
+    <button type="button" class="push main" id="confirm" data-text="uninstall"></button>
+  </div>
 </dialog>
 <script>
 __SCRIPT__

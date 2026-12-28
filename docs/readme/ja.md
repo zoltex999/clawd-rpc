@@ -12,7 +12,7 @@
 
 プロジェクト、現在の作業、モデル、経過時間を表示し、すべてのセッションをリアルタイムで追跡します。サーバーもDiscordトークンも不要で、すべてコンピュータ上で動作します。
 
-![Version](https://img.shields.io/badge/version-1.11.0-D97757)
+![Version](https://img.shields.io/badge/version-1.12.0-D97757)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Windows 10+](https://img.shields.io/badge/Windows-10%2B-0078D4)
 ![Rust](https://img.shields.io/badge/Rust-2024-B7410E?logo=rust&logoColor=white)
@@ -35,6 +35,7 @@
 <table>
 <tr><td width="56" align="center"><img src="../icons/library.svg" width="32" alt=""></td><td><b>65種類のClawd GIF</b><br>洞窟壁画、刺しゅうワッペン、毛糸の編みぐるみ、たき火など。名前で検索できます。</td></tr>
 <tr><td width="56" align="center"><img src="../icons/card.svg" width="32" alt=""></td><td><b>カードを自由に設定</b><br>プロジェクト、現在の作業、モデル、経過時間を個別に表示・非表示にでき、送信前に正確なプレビューで確認できます。</td></tr>
+<tr><td width="56" align="center"><img src="../icons/sessions.svg" width="32" alt=""></td><td><b>セッションの選択</b><br>カードには最新のセッション、またはアプリで選んだセッションが表示されます。開いているセッションの数も表示できます。</td></tr>
 <tr><td width="56" align="center"><img src="../icons/activity.svg" width="32" alt=""></td><td><b>アクティビティの種類</b><br>プレイ、リスニング、視聴から選べます。MacではアイコンもDiscordと同じです。</td></tr>
 <tr><td width="56" align="center"><img src="../icons/link.svg" width="32" alt=""></td><td><b>ボタン</b><br>テキストとリンクを設定したボタンを2つまで追加できます。Discordの仕様により、ボタンは他の人にだけ表示され、設定した本人には表示されません。</td></tr>
 <tr><td width="56" align="center"><img src="../icons/random.svg" width="32" alt=""></td><td><b>ランダムGIF</b><br>Claude Codeのセッションごと、または5分、15分、30分ごとにGIFが切り替わります。ギャラリー全体またはプレイリストから選ばれます。</td></tr>
@@ -76,7 +77,7 @@ DiscordとClaude Codeが必要です。それ以外はインストーラーが�
 | `clawd-rp stop` | Claude Codeの次の作業までカードを消す |
 | `clawd-rp uninstall` | ツールとフックを削除し、設定は残す |
 
-すべて削除するには、`clawd-rp uninstall` を実行してからアプリを削除します。Windowsではアプリは `%LOCALAPPDATA%\Programs\Clawd RPC` にあり、スタートメニューのショートカットと `%USERPROFILE%\.clawd-rp` 内の `node-26.15.1` フォルダも残ります。
+すべて削除するには、アプリの設定で「アンインストール」をクリックします。アプリ、コマンド、フック、Node.jsのコピーが削除され、設定は `~/.clawd-rp` に残ります。`clawd-rp uninstall` はターミナルから同じ操作を行いますが、アプリは削除しません。
 
 ## ビルド
 

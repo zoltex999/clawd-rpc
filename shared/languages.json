@@ -120,7 +120,15 @@
       "installerOpen": "Open Clawd RPC",
       "installerRetry": "Try again",
       "installerIsOpen": "Close Clawd RPC, then try again.",
-      "installerFailed": "The installation failed: {}"
+      "installerFailed": "The installation failed: {}",
+      "sessionCount": "{} sessions",
+      "session": "Session",
+      "automatic": "Most recent",
+      "showCount": "Show the number of sessions",
+      "cancel": "Cancel",
+      "uninstall": "Uninstall",
+      "uninstallHint": "Removes the app, the clawd-rp command and the link with Claude Code. Your settings are kept.",
+      "uninstallFailed": "The uninstall failed: {}"
     },
     "gifs": {
       "cave": "Cave Painting",
@@ -311,7 +319,15 @@
       "installerOpen": "Ouvrir Clawd RPC",
       "installerRetry": "Réessayer",
       "installerIsOpen": "Ferme Clawd RPC, puis réessaie.",
-      "installerFailed": "L'installation a échoué : {}"
+      "installerFailed": "L'installation a échoué : {}",
+      "sessionCount": "{} sessions",
+      "session": "Session",
+      "automatic": "La plus récente",
+      "showCount": "Afficher le nombre de sessions",
+      "cancel": "Annuler",
+      "uninstall": "Désinstaller",
+      "uninstallHint": "Retire l'app, la commande clawd-rp et le lien avec Claude Code. Tes réglages sont gardés.",
+      "uninstallFailed": "La désinstallation a échoué : {}"
     },
     "gifs": {
       "cave": "Peinture rupestre",
@@ -502,7 +518,15 @@
       "installerOpen": "Clawd RPC öffnen",
       "installerRetry": "Erneut versuchen",
       "installerIsOpen": "Schließe Clawd RPC und versuche es erneut.",
-      "installerFailed": "Die Installation ist fehlgeschlagen: {}"
+      "installerFailed": "Die Installation ist fehlgeschlagen: {}",
+      "sessionCount": "{} Sitzungen",
+      "session": "Sitzung",
+      "automatic": "Die neueste",
+      "showCount": "Anzahl der Sitzungen zeigen",
+      "cancel": "Abbrechen",
+      "uninstall": "Deinstallieren",
+      "uninstallHint": "Entfernt die App, den Befehl clawd-rp und die Verbindung mit Claude Code. Deine Einstellungen bleiben.",
+      "uninstallFailed": "Die Deinstallation ist fehlgeschlagen: {}"
     },
     "gifs": {
       "cave": "Höhlenmalerei",
@@ -693,7 +717,15 @@
       "installerOpen": "Abrir Clawd RPC",
       "installerRetry": "Reintentar",
       "installerIsOpen": "Cierra Clawd RPC y vuelve a intentarlo.",
-      "installerFailed": "La instalación ha fallado: {}"
+      "installerFailed": "La instalación ha fallado: {}",
+      "sessionCount": "{} sesiones",
+      "session": "Sesión",
+      "automatic": "La más reciente",
+      "showCount": "Mostrar el número de sesiones",
+      "cancel": "Cancelar",
+      "uninstall": "Desinstalar",
+      "uninstallHint": "Quita la app, el comando clawd-rp y el enlace con Claude Code. Tus ajustes se conservan.",
+      "uninstallFailed": "La desinstalación ha fallado: {}"
     },
     "gifs": {
       "cave": "Pintura rupestre",
@@ -884,7 +916,15 @@
       "installerOpen": "Apri Clawd RPC",
       "installerRetry": "Riprova",
       "installerIsOpen": "Chiudi Clawd RPC, poi riprova.",
-      "installerFailed": "L'installazione non è riuscita: {}"
+      "installerFailed": "L'installazione non è riuscita: {}",
+      "sessionCount": "{} sessioni",
+      "session": "Sessione",
+      "automatic": "La più recente",
+      "showCount": "Mostra il numero di sessioni",
+      "cancel": "Annulla",
+      "uninstall": "Disinstalla",
+      "uninstallHint": "Rimuove l'app, il comando clawd-rp e il collegamento con Claude Code. Le tue impostazioni restano.",
+      "uninstallFailed": "La disinstallazione non è riuscita: {}"
     },
     "gifs": {
       "cave": "Pittura rupestre",
@@ -1075,7 +1115,15 @@
       "installerOpen": "Abrir o Clawd RPC",
       "installerRetry": "Tentar de novo",
       "installerIsOpen": "Fecha o Clawd RPC e tenta de novo.",
-      "installerFailed": "A instalação falhou: {}"
+      "installerFailed": "A instalação falhou: {}",
+      "sessionCount": "{} sessões",
+      "session": "Sessão",
+      "automatic": "A mais recente",
+      "showCount": "Mostrar o número de sessões",
+      "cancel": "Cancelar",
+      "uninstall": "Desinstalar",
+      "uninstallHint": "Remove a app, o comando clawd-rp e a ligação ao Claude Code. As tuas definições ficam.",
+      "uninstallFailed": "A desinstalação falhou: {}"
     },
     "gifs": {
       "cave": "Pintura rupestre",
@@ -1266,7 +1314,15 @@
       "installerOpen": "Открыть Clawd RPC",
       "installerRetry": "Повторить",
       "installerIsOpen": "Закрой Clawd RPC и попробуй снова.",
-      "installerFailed": "Не удалось установить: {}"
+      "installerFailed": "Не удалось установить: {}",
+      "sessionCount": "Сессий: {}",
+      "session": "Сессия",
+      "automatic": "Самая новая",
+      "showCount": "Показывать число сессий",
+      "cancel": "Отмена",
+      "uninstall": "Удалить",
+      "uninstallHint": "Удаляет приложение, команду clawd-rp и связь с Claude Code. Твои настройки останутся.",
+      "uninstallFailed": "Не удалось удалить: {}"
     },
     "gifs": {
       "cave": "Наскальная живопись",
@@ -1457,7 +1513,15 @@
       "installerOpen": "Clawd RPC openen",
       "installerRetry": "Opnieuw proberen",
       "installerIsOpen": "Sluit Clawd RPC en probeer het opnieuw.",
-      "installerFailed": "De installatie is mislukt: {}"
+      "installerFailed": "De installatie is mislukt: {}",
+      "sessionCount": "{} sessies",
+      "session": "Sessie",
+      "automatic": "De nieuwste",
+      "showCount": "Aantal sessies tonen",
+      "cancel": "Annuleren",
+      "uninstall": "Verwijderen",
+      "uninstallHint": "Verwijdert de app, de opdracht clawd-rp en de koppeling met Claude Code. Je instellingen blijven bewaard.",
+      "uninstallFailed": "Het verwijderen is mislukt: {}"
     },
     "gifs": {
       "cave": "Grotschildering",
@@ -1648,7 +1712,15 @@
       "installerOpen": "Otwórz Clawd RPC",
       "installerRetry": "Spróbuj ponownie",
       "installerIsOpen": "Zamknij Clawd RPC i spróbuj ponownie.",
-      "installerFailed": "Instalacja nie powiodła się: {}"
+      "installerFailed": "Instalacja nie powiodła się: {}",
+      "sessionCount": "Sesje: {}",
+      "session": "Sesja",
+      "automatic": "Najnowsza",
+      "showCount": "Pokaż liczbę sesji",
+      "cancel": "Anuluj",
+      "uninstall": "Odinstaluj",
+      "uninstallHint": "Usuwa aplikację, polecenie clawd-rp i połączenie z Claude Code. Twoje ustawienia zostają.",
+      "uninstallFailed": "Odinstalowanie nie powiodło się: {}"
     },
     "gifs": {
       "cave": "Malowidło jaskiniowe",
@@ -1839,7 +1911,15 @@
       "installerOpen": "Clawd RPCを開く",
       "installerRetry": "もう一度",
       "installerIsOpen": "Clawd RPCを閉じてから、もう一度お試しください。",
-      "installerFailed": "インストールに失敗しました：{}"
+      "installerFailed": "インストールに失敗しました：{}",
+      "sessionCount": "{}セッション",
+      "session": "セッション",
+      "automatic": "最新",
+      "showCount": "セッション数を表示",
+      "cancel": "キャンセル",
+      "uninstall": "アンインストール",
+      "uninstallHint": "アプリ、clawd-rpコマンド、Claude Codeとの連携を削除します。設定は残ります。",
+      "uninstallFailed": "アンインストールに失敗しました：{}"
     },
     "gifs": {
       "cave": "洞窟壁画",

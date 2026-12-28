@@ -12,7 +12,7 @@
 
 Shows the project, the current action, the model and the elapsed time, and follows every session live. No server, no Discord token: everything happens on the computer.
 
-![Version](https://img.shields.io/badge/version-1.11.0-D97757)
+![Version](https://img.shields.io/badge/version-1.12.0-D97757)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Windows 10+](https://img.shields.io/badge/Windows-10%2B-0078D4)
 ![Rust](https://img.shields.io/badge/Rust-2024-B7410E?logo=rust&logoColor=white)
@@ -35,6 +35,7 @@ Shows the project, the current action, the model and the elapsed time, and follo
 <table>
 <tr><td width="56" align="center"><img src="docs/icons/library.svg" width="32" alt=""></td><td><b>65 Clawd GIFs</b><br>Cave painting, embroidered patch, knitted wool, campfire… Search finds a GIF by its name.</td></tr>
 <tr><td width="56" align="center"><img src="docs/icons/card.svg" width="32" alt=""></td><td><b>Your card, your choice</b><br>Project, current action, model and elapsed time can be shown or hidden one by one, with a faithful preview before anything is sent.</td></tr>
+<tr><td width="56" align="center"><img src="docs/icons/sessions.svg" width="32" alt=""></td><td><b>Session of your choice</b><br>The card follows the most recent session, or the one chosen in the app. It can also show how many are open.</td></tr>
 <tr><td width="56" align="center"><img src="docs/icons/activity.svg" width="32" alt=""></td><td><b>Activity type</b><br>Playing, Listening or Watching, with the same icons as Discord on Mac.</td></tr>
 <tr><td width="56" align="center"><img src="docs/icons/link.svg" width="32" alt=""></td><td><b>Buttons</b><br>Up to two buttons with a text and a link. Discord only shows them to other people, never to the person who sets them.</td></tr>
 <tr><td width="56" align="center"><img src="docs/icons/random.svg" width="32" alt=""></td><td><b>Random GIF</b><br>The GIF changes with each Claude Code session, or every 5, 15 or 30 minutes, from the whole gallery or a playlist.</td></tr>
@@ -76,7 +77,7 @@ If the card does not appear, turn on activity sharing in Discord's settings, the
 | `clawd-rp stop` | clears the card until Claude Code's next action |
 | `clawd-rp uninstall` | removes the tool and its hooks, keeps the settings |
 
-To remove everything, run `clawd-rp uninstall`, then delete the app. On Windows it is in `%LOCALAPPDATA%\Programs\Clawd RPC`, and the Start menu shortcut and the `node-26.15.1` folder in `%USERPROFILE%\.clawd-rp` also remain.
+To remove everything, click “Uninstall” in the app's settings. The app, the command, the hooks and the copy of Node.js go; the settings stay in `~/.clawd-rp`. `clawd-rp uninstall` does the same from a terminal, except for the app.
 
 ## Building
 

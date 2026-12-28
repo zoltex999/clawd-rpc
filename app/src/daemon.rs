@@ -62,10 +62,9 @@ impl Daemon {
         match self.ask(json!({ "type": "status" })) {
             Some(answer) => json!({
                 "discord": answer["accounts"].as_u64().unwrap_or(0) > 0,
-                "sessions": answer["sessions"].as_array().map_or(0, Vec::len),
-                "session": answer["session"],
+                "sessions": answer["choices"].as_array().cloned().unwrap_or_default(),
             }),
-            None => json!({ "discord": false, "sessions": 0, "session": null }),
+            None => json!({ "discord": false, "sessions": [] }),
         }
     }
 }
@@ -84,7 +83,7 @@ mod tests {
             let (mut stream, _) = listener.accept().unwrap();
             let mut question = String::new();
             BufReader::new(&stream).read_line(&mut question).unwrap();
-            let answer = json!({ "pid": 1, "accounts": 1, "sessions": [{ "project": "a" }], "session": { "action": "b" } });
+            let answer = json!({ "pid": 1, "accounts": 1, "sessions": [{ "project": "a" }], "choices": [{ "action": "b" }] });
             writeln!(stream, "{answer}").unwrap();
             question
         });
@@ -94,7 +93,7 @@ mod tests {
         .status();
         assert_eq!(
             status,
-            json!({ "discord": true, "sessions": 1, "session": { "action": "b" } })
+            json!({ "discord": true, "sessions": [{ "action": "b" }] })
         );
         assert_eq!(server.join().unwrap(), "{\"type\":\"status\"}\n");
         std::fs::remove_file(socket).unwrap();
@@ -118,9 +117,6 @@ mod tests {
             address: "/nonexistent/daemon.sock".into(),
         };
         daemon.reload(true);
-        assert_eq!(
-            daemon.status(),
-            json!({ "discord": false, "sessions": 0, "session": null })
-        );
+        assert_eq!(daemon.status(), json!({ "discord": false, "sessions": [] }));
     }
 }

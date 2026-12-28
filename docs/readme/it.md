@@ -12,7 +12,7 @@
 
 Mostra il progetto, l'azione in corso, il modello e il tempo trascorso, e segue ogni sessione in diretta. Nessun server, nessun token Discord: tutto avviene sul computer.
 
-![Version](https://img.shields.io/badge/version-1.11.0-D97757)
+![Version](https://img.shields.io/badge/version-1.12.0-D97757)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Windows 10+](https://img.shields.io/badge/Windows-10%2B-0078D4)
 ![Rust](https://img.shields.io/badge/Rust-2024-B7410E?logo=rust&logoColor=white)
@@ -35,6 +35,7 @@ Mostra il progetto, l'azione in corso, il modello e il tempo trascorso, e segue 
 <table>
 <tr><td width="56" align="center"><img src="../icons/library.svg" width="32" alt=""></td><td><b>65 GIF di Clawd</b><br>Pittura rupestre, toppa ricamata, lana a maglia, falò… La ricerca trova una GIF dal nome.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/card.svg" width="32" alt=""></td><td><b>Scheda su misura</b><br>Progetto, azione in corso, modello e tempo trascorso si mostrano o si nascondono uno per uno, con un'anteprima fedele prima dell'invio.</td></tr>
+<tr><td width="56" align="center"><img src="../icons/sessions.svg" width="32" alt=""></td><td><b>Sessione a scelta</b><br>La scheda segue la sessione più recente o quella scelta nell'app. Può anche mostrare quante sono aperte.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/activity.svg" width="32" alt=""></td><td><b>Tipo di attività</b><br>Gioca, Ascolta o Guarda, con le stesse icone di Discord su Mac.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/link.svg" width="32" alt=""></td><td><b>Pulsanti</b><br>Fino a due pulsanti con un testo e un link. Discord li mostra solo agli altri, mai a chi li imposta.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/random.svg" width="32" alt=""></td><td><b>GIF casuale</b><br>La GIF cambia a ogni sessione di Claude Code, oppure ogni 5, 15 o 30 minuti, tra tutta la galleria o una playlist.</td></tr>
@@ -76,7 +77,7 @@ Se la scheda non compare, attivare la condivisione dell'attività nelle impostaz
 | `clawd-rp stop` | cancella la scheda fino alla prossima azione di Claude Code |
 | `clawd-rp uninstall` | rimuove lo strumento e i suoi hook, conserva le impostazioni |
 
-Per rimuovere tutto, eseguire `clawd-rp uninstall`, poi eliminare l'app. Su Windows si trova in `%LOCALAPPDATA%\Programs\Clawd RPC`, e restano anche il collegamento nel menu Start e la cartella `node-26.15.1` di `%USERPROFILE%\.clawd-rp`.
+Per rimuovere tutto, fare clic su «Disinstalla» nelle impostazioni dell'app. App, comando, hook e copia di Node.js vengono rimossi; le impostazioni restano in `~/.clawd-rp`. `clawd-rp uninstall` fa lo stesso da un terminale, tranne per l'app.
 
 ## Compilazione
 

@@ -12,7 +12,7 @@
 
 Muestra el proyecto, la acción actual, el modelo y el tiempo transcurrido, y sigue cada sesión en directo. Sin servidor ni token de Discord: todo ocurre en el ordenador.
 
-![Version](https://img.shields.io/badge/version-1.11.0-D97757)
+![Version](https://img.shields.io/badge/version-1.12.0-D97757)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Windows 10+](https://img.shields.io/badge/Windows-10%2B-0078D4)
 ![Rust](https://img.shields.io/badge/Rust-2024-B7410E?logo=rust&logoColor=white)
@@ -35,6 +35,7 @@ Muestra el proyecto, la acción actual, el modelo y el tiempo transcurrido, y si
 <table>
 <tr><td width="56" align="center"><img src="../icons/library.svg" width="32" alt=""></td><td><b>65 GIF de Clawd</b><br>Pintura rupestre, parche bordado, lana tejida, hoguera… La búsqueda encuentra un GIF por su nombre.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/card.svg" width="32" alt=""></td><td><b>Tarjeta a medida</b><br>Proyecto, acción actual, modelo y tiempo transcurrido se muestran u ocultan uno a uno, con una vista previa fiel antes del envío.</td></tr>
+<tr><td width="56" align="center"><img src="../icons/sessions.svg" width="32" alt=""></td><td><b>Sesión a elegir</b><br>La tarjeta sigue la sesión más reciente o la elegida en la app. También puede mostrar cuántas hay abiertas.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/activity.svg" width="32" alt=""></td><td><b>Tipo de actividad</b><br>Juega, Escucha o Mira, con los mismos iconos que Discord en Mac.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/link.svg" width="32" alt=""></td><td><b>Botones</b><br>Hasta dos botones con un texto y un enlace. Discord solo los muestra a los demás, nunca a quien los pone.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/random.svg" width="32" alt=""></td><td><b>GIF al azar</b><br>El GIF cambia con cada sesión de Claude Code, o cada 5, 15 o 30 minutos, entre toda la galería o una playlist.</td></tr>
@@ -76,7 +77,7 @@ Si la tarjeta no aparece, activar la opción de compartir la actividad en los aj
 | `clawd-rp stop` | borra la tarjeta hasta la próxima acción de Claude Code |
 | `clawd-rp uninstall` | quita la herramienta y sus hooks, conserva los ajustes |
 
-Para quitarlo todo, ejecutar `clawd-rp uninstall` y luego eliminar la app. En Windows está en `%LOCALAPPDATA%\Programs\Clawd RPC`, y también quedan el acceso directo del menú Inicio y la carpeta `node-26.15.1` de `%USERPROFILE%\.clawd-rp`.
+Para quitarlo todo, hacer clic en «Desinstalar» en los ajustes de la app. Se quitan la app, el comando, los hooks y la copia de Node.js; los ajustes se quedan en `~/.clawd-rp`. `clawd-rp uninstall` hace lo mismo desde un terminal, salvo con la app.
 
 ## Compilación
 

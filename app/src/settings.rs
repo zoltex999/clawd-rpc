@@ -6,10 +6,11 @@ use std::io::{ErrorKind, Write};
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::PathBuf;
 
-const PARTS: [&str; 4] = ["project", "action", "model", "time"];
+const PARTS: [&str; 5] = ["project", "sessions", "action", "model", "time"];
 const ACTIVITIES: [&str; 3] = ["playing", "listening", "watching"];
 const DELAYS: [u64; 4] = [0, 5, 15, 30];
 const MAX_BUTTONS: usize = 2;
+const MAX_SESSION: usize = 128;
 const DEFAULT_GIF: &str = "campfire";
 const DEFAULT_LANGUAGE: &str = "fr";
 
@@ -143,6 +144,7 @@ impl Settings {
             "every": delay("every"),
             "playlist": playlist,
             "pause": delay("pause"),
+            "session": config.get("session").filter(|session| session.is_string()),
             "compact": config.get("compact") == Some(&json!(true)),
             "connected": config.get("connected").cloned().unwrap_or(json!(true)),
             "installed": config.get("applicationId").is_some_and(Value::is_string),
@@ -184,6 +186,10 @@ impl Settings {
             .as_array()
             .filter(|ids| (0..ids.len()).all(|index| is_new(&ids[..index], &ids[index])))
             .ok_or_else(|| failure("refused", &draft["playlist"]))?;
+        let session = &draft["session"];
+        if !session.is_null() && session.as_str().is_none_or(|id| id.len() > MAX_SESSION) {
+            return Err(failure("refused", session));
+        }
         let mut shown = Map::new();
         for part in PARTS {
             let value = draft["show"][part]
@@ -200,6 +206,7 @@ impl Settings {
         config.insert("every".into(), json!(every));
         config.insert("playlist".into(), json!(playlist));
         config.insert("pause".into(), json!(pause));
+        config.insert("session".into(), session.clone());
         self.write(config)
     }
 
@@ -255,12 +262,12 @@ mod tests {
     }
 
     fn show(time: bool) -> Value {
-        json!({ "project": true, "action": true, "model": true, "time": time })
+        json!({ "project": true, "sessions": true, "action": true, "model": true, "time": time })
     }
 
     fn draft(gif: &str, show: Value) -> Value {
         let buttons = json!([{ "label": "Mon site", "url": "https://zoltex.dev/" }]);
-        json!({ "gif": gif, "show": show, "activity": "watching", "buttons": buttons, "random": true, "every": 15, "playlist": ["jade", "cave"], "pause": 30 })
+        json!({ "gif": gif, "show": show, "activity": "watching", "buttons": buttons, "random": true, "every": 15, "playlist": ["jade", "cave"], "pause": 30, "session": "s1" })
     }
 
     #[test]
@@ -275,6 +282,7 @@ mod tests {
             "every": 0,
             "playlist": [],
             "pause": 0,
+            "session": null,
             "compact": false,
             "connected": true,
             "installed": false,
@@ -301,6 +309,7 @@ mod tests {
             "every": 15,
             "playlist": ["jade", "cave"],
             "pause": 30,
+            "session": "s1",
             "compact": true,
             "connected": false,
             "language": "ja",
@@ -352,7 +361,7 @@ mod tests {
         let settings = sandbox(
             "unknown",
             Some(
-                r#"{"gif":"nope","language":"xx","activity":"xx","buttons":"xx","random":"xx","every":7,"playlist":["nope","jade",3,"jade"],"pause":7}"#,
+                r#"{"gif":"nope","language":"xx","activity":"xx","buttons":"xx","random":"xx","every":7,"playlist":["nope","jade",3,"jade"],"pause":7,"session":7}"#,
             ),
         );
         let view = settings.view().unwrap();
@@ -364,6 +373,7 @@ mod tests {
         assert_eq!(view["every"], json!(0));
         assert_eq!(view["playlist"], json!(["jade"]));
         assert_eq!(view["pause"], json!(0));
+        assert_eq!(view["session"], json!(null));
         assert!(settings.update(&draft("nope", show(true))).is_err());
         let part = draft("cave", json!({ "time": true }));
         assert!(settings.update(&part).is_err());
@@ -374,6 +384,8 @@ mod tests {
             ("pause", json!(7)),
             ("pause", json!("5")),
             ("random", json!(1)),
+            ("session", json!(1)),
+            ("session", json!("x".repeat(129))),
             ("every", json!(7)),
             ("playlist", json!("jade")),
             ("playlist", json!(["jade", "nope"])),

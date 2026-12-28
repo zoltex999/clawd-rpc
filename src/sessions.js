@@ -108,36 +108,42 @@ function isPaused({ quietSince }, pause, now) {
   return pause > 0 && quietSince !== null && now - quietSince >= pause * MINUTE;
 }
 
-export function describeSession(store, { hidden, language, pause, resolveProject }, now) {
-  let session = null;
-  let paused = false;
-  for (const candidate of store.sessions.values()) {
-    const isCandidatePaused = isPaused(candidate, pause, now);
-    const isBetter = isCandidatePaused === paused ? candidate.time >= session?.time : paused;
-    if (session && !isBetter) continue;
-    session = candidate;
-    paused = isCandidatePaused;
-  }
-  if (!session) return null;
+function rank(store, pause, now) {
+  return [...store.sessions.values()]
+    .map((session) => ({ ...session, paused: isPaused(session, pause, now) }))
+    .reverse()
+    .sort((one, other) => one.paused - other.paused || other.time - one.time);
+}
+
+function describe(session, { hidden, language, resolveProject }) {
   const project = resolveProject(session.cwd);
   const name = project.name ?? say(language, "noProject");
   return {
+    id: session.id,
     project: isHidden(project, hidden) ? say(language, "privateProject") : name,
     action: say(language, session.action),
     model: modelName(session.model),
     start: Math.floor(session.started),
     gif: session.seen.at(-1),
-    paused,
+    paused: session.paused,
   };
+}
+
+export function describeSessions(store, settings, now) {
+  return rank(store, settings.pause, now).map((session) => describe(session, settings));
 }
 
 export function buildCard(store, settings, now) {
   const { activity: type, buttons, language, random, show } = settings;
-  const session = describeSession(store, settings, now);
-  if (!session || session.paused) return null;
+  const sessions = rank(store, settings.pause, now);
+  const chosen = sessions.find(({ id }) => id === settings.session) ?? sessions[0];
+  if (!chosen || chosen.paused) return null;
+  const session = describe(chosen, settings);
+  const count = show.sessions && sessions.length > 1 && say(language, "sessionCount", sessions.length);
   const gif = random ? session.gif : settings.gif;
+  const place = [show.project && session.project, count].filter(Boolean).join(" · ");
   const activity = [show.action && session.action, show.model && session.model].filter(Boolean).join(" · ");
-  const [details, state] = [show.project && session.project, activity].filter(Boolean).map(fit);
+  const [details, state] = [place, activity].filter(Boolean).map(fit);
   return {
     name: "Claude Code",
     type: ACTIVITY_TYPES[type],

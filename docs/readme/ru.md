@@ -12,7 +12,7 @@
 
 Показывает проект, текущее действие, модель и прошедшее время и следит за каждой сессией в реальном времени. Без сервера и токена Discord: всё происходит на компьютере.
 
-![Version](https://img.shields.io/badge/version-1.11.0-D97757)
+![Version](https://img.shields.io/badge/version-1.12.0-D97757)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Windows 10+](https://img.shields.io/badge/Windows-10%2B-0078D4)
 ![Rust](https://img.shields.io/badge/Rust-2024-B7410E?logo=rust&logoColor=white)
@@ -35,6 +35,7 @@
 <table>
 <tr><td width="56" align="center"><img src="../icons/library.svg" width="32" alt=""></td><td><b>65 GIF с Clawd</b><br>Наскальная живопись, вышитая нашивка, вязаная шерсть, костёр… Поиск находит GIF по названию.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/card.svg" width="32" alt=""></td><td><b>Карточка на выбор</b><br>Проект, текущее действие, модель и прошедшее время показываются или скрываются по отдельности, с точным предпросмотром перед отправкой.</td></tr>
+<tr><td width="56" align="center"><img src="../icons/sessions.svg" width="32" alt=""></td><td><b>Сессия на выбор</b><br>Карточка следует за самой новой сессией или за выбранной в приложении. Она также может показывать число открытых сессий.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/activity.svg" width="32" alt=""></td><td><b>Тип активности</b><br>Играет, Слушает или Смотрит, с теми же значками, что и в Discord на Mac.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/link.svg" width="32" alt=""></td><td><b>Кнопки</b><br>До двух кнопок с текстом и ссылкой. Discord показывает их только другим, но не тому, кто их добавил.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/random.svg" width="32" alt=""></td><td><b>Случайный GIF</b><br>GIF меняется с каждой сессией Claude Code или каждые 5, 15 или 30 минут, из всей галереи или из плейлиста.</td></tr>
@@ -76,7 +77,7 @@
 | `clawd-rp stop` | убирает карточку до следующего действия Claude Code |
 | `clawd-rp uninstall` | удаляет инструмент и его хуки, сохраняет настройки |
 
-Чтобы удалить всё, выполнить `clawd-rp uninstall`, затем удалить приложение. В Windows оно находится в `%LOCALAPPDATA%\Programs\Clawd RPC`; также остаются ярлык в меню «Пуск» и папка `node-26.15.1` в `%USERPROFILE%\.clawd-rp`.
+Чтобы удалить всё, нажать «Удалить» в настройках приложения. Удаляются приложение, команда, хуки и копия Node.js; настройки остаются в `~/.clawd-rp`. `clawd-rp uninstall` делает то же самое из терминала, но не удаляет приложение.
 
 ## Сборка
 

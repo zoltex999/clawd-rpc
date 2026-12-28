@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { readConfig, runtimePath, writeConfig } from "../src/config.js";
 import { IS_WINDOWS, makeSandbox, useHome } from "./helpers.js";
 
-const SHOW = { project: true, action: true, model: true, time: true };
+const SHOW = { project: true, sessions: true, action: true, model: true, time: true };
 
 function useSandbox(t, config) {
   const sandbox = makeSandbox(t, config);
@@ -15,12 +15,12 @@ function useSandbox(t, config) {
 
 test("sans fichier la configuration a ses valeurs par défaut", (t) => {
   useSandbox(t, null);
-  assert.deepEqual(readConfig(), { applicationId: null, gif: "campfire", hidden: [], show: SHOW, activity: "playing", buttons: [], random: false, every: 0, playlist: [], pause: 0, compact: false, connected: true, language: "fr" });
+  assert.deepEqual(readConfig(), { applicationId: null, gif: "campfire", hidden: [], show: SHOW, activity: "playing", buttons: [], random: false, every: 0, playlist: [], pause: 0, session: null, compact: false, connected: true, language: "fr" });
 });
 
 test("la configuration écrite est relue à l'identique, en accès privé", (t) => {
   const { home } = useSandbox(t, null);
-  const config = { applicationId: "123456789012345678", gif: "pinata", hidden: [path.resolve("/a/é b")], show: { ...SHOW, project: false }, activity: "watching", buttons: [{ label: "Mon site", url: "https://zoltex.dev/" }], random: true, every: 30, playlist: ["jade", "cave"], pause: 15, compact: true, connected: false, language: "ja" };
+  const config = { applicationId: "123456789012345678", gif: "pinata", hidden: [path.resolve("/a/é b")], show: { ...SHOW, project: false }, activity: "watching", buttons: [{ label: "Mon site", url: "https://zoltex.dev/" }], random: true, every: 30, playlist: ["jade", "cave"], pause: 15, session: "s1", compact: true, connected: false, language: "ja" };
   writeConfig(config);
   assert.deepEqual(readConfig(), config);
   assert.equal(runtimePath("config.json"), path.join(home, ".clawd-rp", "config.json"));

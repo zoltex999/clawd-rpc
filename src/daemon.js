@@ -3,7 +3,7 @@ import net from "node:net";
 import { readConfig, runtimePath } from "./config.js";
 import { createDiscord } from "./discord.js";
 import { resolveProject } from "./project.js";
-import { applyEvent, buildCard, changeGifs, createStore, describeSession, shouldExit, tick } from "./sessions.js";
+import { applyEvent, buildCard, changeGifs, createStore, describeSessions, shouldExit, tick } from "./sessions.js";
 import { daemonAddress, discordAddress, identify, IS_WINDOWS } from "./system.js";
 
 const TICK = 5000;
@@ -99,7 +99,7 @@ function describe() {
     memory: process.memoryUsage().rss,
     accounts: discord?.status().accounts ?? 0,
     sessions: [...store.sessions.values()].map(({ cwd, action }) => ({ project: resolveProject(cwd).name, action })),
-    session: config && describeSession(store, { ...config, resolveProject }, Date.now()),
+    choices: config ? describeSessions(store, { ...config, resolveProject }, Date.now()) : [],
     card: currentCard(),
   };
 }

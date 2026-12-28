@@ -113,7 +113,7 @@ describe("démon", { concurrency: true }, () => {
     await send(sandbox.socketPath, { type: "reload" });
     await waitFor(() => fake.updates.length === 2, 4500);
     assert.match(fake.updates[1].activity.assets.large_image, /jade\.gif$/);
-    assert.equal((await status(sandbox)).session.gif, "jade");
+    assert.equal((await status(sandbox)).choices[0].gif, "jade");
   });
 
   test("une configuration abîmée ne montre rien, puis la réparation suffit", async (t) => {

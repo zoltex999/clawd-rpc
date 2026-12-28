@@ -12,6 +12,7 @@
   --soft: #6b5b41;
   --coral: #d97757;
   --rust: #9c4226;
+  --red: #c0211a;
 }
 
 * {
@@ -141,7 +142,7 @@ aside {
 #panel {
   --links: 0;
   --link: 34px;
-  --rest: 266px;
+  --rest: 300px;
   --menu: 0px;
   padding: 14px 16px 8px;
   overflow-y: auto;
@@ -154,6 +155,10 @@ aside {
 
 #panel:has(#random-menu:not([inert])) {
   --menu: 86px;
+}
+
+#panel:has(#sessions-menu:not([inert])) {
+  --menu: 153px;
 }
 
 #preview {
@@ -394,6 +399,57 @@ label,
   font-size: 12px;
 }
 
+#shown {
+  flex: 1;
+  min-width: 0;
+  margin: 0 10px 0 16px;
+  overflow: hidden;
+  color: var(--soft);
+  font-size: 13px;
+  font-style: normal;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sessions {
+  max-height: 119px;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: var(--cream);
+}
+
+#sessions label {
+  position: relative;
+  gap: 12px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+#sessions label:has(:checked) {
+  background: var(--coral);
+  font-weight: 700;
+}
+
+#sessions label:hover:not(:has(:checked)) {
+  background: var(--edge);
+}
+
+#sessions span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sessions span:last-child {
+  flex: none;
+  max-width: 65%;
+}
+
+#sessions-menu .row {
+  font-size: 13px;
+}
+
 #playlist {
   display: flex;
   gap: 10px;
@@ -441,6 +497,7 @@ label,
 }
 
 #every label:has(:focus-visible),
+#sessions label:has(:focus-visible),
 #reel button:focus-visible {
   outline-offset: -3px;
 }
@@ -688,6 +745,7 @@ fieldset label:has(:checked) {
 }
 
 fieldset label:has(:focus-visible),
+#sessions label:has(:focus-visible),
 .pill label:has(:focus-visible) {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
@@ -709,12 +767,52 @@ dialog .row {
   font-weight: 700;
 }
 
+#uninstall {
+  display: block;
+  margin: 12px auto 10px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--red);
+  font: inherit;
+  font-weight: 700;
+}
+
+#uninstall:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 #close {
+  width: 100%;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
   margin-top: 16px;
 }
 
-dialog .push {
-  width: 100%;
+.pair .push {
+  grid-column: auto;
+  height: 42px;
+}
+
+#confirm {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--cream);
+}
+
+.pair:has(#confirm[hidden]) #cancel {
+  grid-column: 1 / -1;
+}
+
+#uninstall-hint {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 main {
@@ -845,11 +943,11 @@ main {
   transition: grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.compact:has(#buttons-menu:not([inert])) {
+.compact:has(:is(#buttons-menu, #sessions-menu):not([inert])) {
   grid-template-rows: 44px 8px minmax(0, 1fr);
 }
 
-.compact:has(#buttons-menu:not([inert])) main {
+.compact:has(:is(#buttons-menu, #sessions-menu):not([inert])) main {
   visibility: hidden;
 }
 
@@ -916,7 +1014,7 @@ main {
 
 .compact #panel {
   --link: 24px;
-  --rest: 211px;
+  --rest: 239px;
   padding: 0 12px;
 }
 

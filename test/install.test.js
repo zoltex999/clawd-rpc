@@ -83,8 +83,8 @@ test("une installation neuve crée tout ce qu'il faut", async (t) => {
   assert.match(execSync(`"${s.link}"`, { encoding: "utf8" }), /clawd-rp install/);
   assert.ok(fs.existsSync(path.join(s.runtime, "app", "package.json")));
   const config = JSON.parse(fs.readFileSync(path.join(s.runtime, "config.json"), "utf8"));
-  const show = { project: true, action: true, model: true, time: true };
-  assert.deepEqual(config, { applicationId: APPLICATION_ID, gif: "campfire", hidden: [], show, activity: "playing", buttons: [], random: false, every: 0, playlist: [], pause: 0, compact: false, connected: true, language: "fr" });
+  const show = { project: true, sessions: true, action: true, model: true, time: true };
+  assert.deepEqual(config, { applicationId: APPLICATION_ID, gif: "campfire", hidden: [], show, activity: "playing", buttons: [], random: false, every: 0, playlist: [], pause: 0, session: null, compact: false, connected: true, language: "fr" });
   assert.deepEqual(s.backups(), []);
 });
 

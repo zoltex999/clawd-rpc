@@ -13,6 +13,7 @@ The tool and the app come from the same code as on Mac. This page describes what
 | Discord | `discord-ipc-0` to `9` in the temporary folder | `\\.\pipe\discord-ipc-0` to `9` |
 | Command | link in `/opt/homebrew/bin`, or `~/.local/bin` without Homebrew | `clawd-rp.cmd` in `%LOCALAPPDATA%\Microsoft\WindowsApps` |
 | Claude Code session | parent process, searched for behind a shell with `ps` | parent process, because Claude Code runs the hook without a shell |
+| `clawd-rp uninstall` | removes its own copy of Node.js | leaves that copy when it is running from it; the app's uninstall button removes it |
 
 ## App
 
@@ -23,6 +24,7 @@ The tool and the app come from the same code as on Mac. This page describes what
 | Open at startup | `SMAppService` | `Run` registry key, for this account only |
 | Activity icons | read from Discord's cache | fallback icons: Windows cannot decompress this cache |
 | Page data | managed by macOS | `%LOCALAPPDATA%\Clawd RPC` |
+| Uninstall button | deletes the app at once | a hidden PowerShell command deletes the app and its page data once the window is closed, because Windows locks a running program |
 
 ## Checks
 

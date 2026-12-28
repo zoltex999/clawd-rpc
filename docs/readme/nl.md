@@ -12,7 +12,7 @@
 
 Toont het project, de huidige actie, het model en de verstreken tijd, en volgt elke sessie live. Geen server, geen Discord-token: alles gebeurt op de computer.
 
-![Version](https://img.shields.io/badge/version-1.11.0-D97757)
+![Version](https://img.shields.io/badge/version-1.12.0-D97757)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Windows 10+](https://img.shields.io/badge/Windows-10%2B-0078D4)
 ![Rust](https://img.shields.io/badge/Rust-2024-B7410E?logo=rust&logoColor=white)
@@ -35,6 +35,7 @@ Toont het project, de huidige actie, het model en de verstreken tijd, en volgt e
 <table>
 <tr><td width="56" align="center"><img src="../icons/library.svg" width="32" alt=""></td><td><b>65 GIF's van Clawd</b><br>Grotschildering, geborduurde badge, gebreide wol, kampvuur… De zoekfunctie vindt een GIF op naam.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/card.svg" width="32" alt=""></td><td><b>Kaart naar keuze</b><br>Project, huidige actie, model en verstreken tijd zijn één voor één te tonen of te verbergen, met een getrouw voorbeeld vóór het versturen.</td></tr>
+<tr><td width="56" align="center"><img src="../icons/sessions.svg" width="32" alt=""></td><td><b>Sessie naar keuze</b><br>De kaart volgt de nieuwste sessie of de sessie die in de app is gekozen. Ze kan ook tonen hoeveel er open zijn.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/activity.svg" width="32" alt=""></td><td><b>Soort activiteit</b><br>Speelt, Luistert of Kijkt, met dezelfde pictogrammen als Discord op de Mac.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/link.svg" width="32" alt=""></td><td><b>Knoppen</b><br>Maximaal twee knoppen met een tekst en een link. Discord toont ze alleen aan anderen, nooit aan wie ze instelt.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/random.svg" width="32" alt=""></td><td><b>Willekeurige GIF</b><br>De GIF verandert bij elke sessie van Claude Code, of elke 5, 15 of 30 minuten, uit de hele galerij of een playlist.</td></tr>
@@ -76,7 +77,7 @@ Als de kaart niet verschijnt, het delen van activiteit inschakelen in de instell
 | `clawd-rp stop` | wist de kaart tot de volgende actie van Claude Code |
 | `clawd-rp uninstall` | verwijdert de tool en haar hooks, behoudt de instellingen |
 
-Om alles te verwijderen, `clawd-rp uninstall` uitvoeren en daarna de app verwijderen. Op Windows staat die in `%LOCALAPPDATA%\Programs\Clawd RPC`; ook de snelkoppeling in het menu Start en de map `node-26.15.1` in `%USERPROFILE%\.clawd-rp` blijven over.
+Om alles te verwijderen, in de instellingen van de app op ‘Verwijderen’ klikken. De app, de opdracht, de hooks en de kopie van Node.js verdwijnen; de instellingen blijven in `~/.clawd-rp`. `clawd-rp uninstall` doet hetzelfde vanuit een terminal, behalve voor de app.
 
 ## Compileren
 

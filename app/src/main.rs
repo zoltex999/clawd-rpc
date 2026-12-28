@@ -10,12 +10,14 @@ mod objc;
 mod settings;
 #[cfg_attr(windows, path = "startup_windows.rs")]
 mod startup;
+mod uninstall;
 #[cfg(windows)]
 mod windows;
 
 use daemon::Daemon;
 use serde_json::{Value, json};
 use settings::Settings;
+use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, RecvTimeoutError, channel};
 use std::thread;
 use std::time::Duration;
@@ -39,7 +41,7 @@ const PAGE: &str = include_str!("../page/index.html");
 const REFRESH: Duration = Duration::from_secs(2);
 const FULL: (f64, f64) = (1140.0, 800.0);
 const FULL_MIN: (f64, f64) = (760.0, 600.0);
-const COMPACT: (f64, f64) = (400.0, 632.0);
+const COMPACT: (f64, f64) = (400.0, 660.0);
 const COMPACT_MIN: (f64, f64) = (380.0, 480.0);
 const CREAM: (u8, u8, u8, u8) = (251, 242, 223, 255);
 
@@ -125,6 +127,7 @@ fn without_frame(window: WindowBuilder) -> WindowBuilder {
 fn serve(
     messages: Receiver<Value>,
     proxy: EventLoopProxy<Action>,
+    home: PathBuf,
     settings: Settings,
     daemon: Daemon,
     icons: Value,
@@ -136,6 +139,23 @@ fn serve(
             Ok(message) if message["type"] == "quit" => {
                 let _ = proxy.send_event(Action::Quit);
                 return;
+            }
+            Ok(message) if message["type"] == "uninstall" => {
+                last = Value::Null;
+                let forget_startup = || drop(startup::set(false));
+                match uninstall::run(&home, &uninstall::program(), forget_startup) {
+                    Ok(()) => {
+                        let _ = proxy.send_event(Action::Show(json!({ "isRemoved": true })));
+                        while messages
+                            .recv()
+                            .is_ok_and(|message| message["type"] != "quit")
+                        {
+                        }
+                        let _ = proxy.send_event(Action::Quit);
+                        return;
+                    }
+                    Err(error) => failure = Some(error),
+                }
             }
             Ok(message) => {
                 last = Value::Null;
@@ -253,7 +273,7 @@ fn main() -> wry::Result<()> {
         let icons = json!(discord::icons(&home.join("Library/Application Support")));
         #[cfg(windows)]
         let icons = Value::Null;
-        serve(messages, proxy, settings, daemon, icons)
+        serve(messages, proxy, home, settings, daemon, icons)
     });
 
     let mut full = FULL;
@@ -316,7 +336,7 @@ mod tests {
     fn page_messages_change_the_settings() {
         let folder = std::env::temp_dir().join(format!("clawd-page-{}", std::process::id()));
         let settings = Settings::new(folder.clone(), GALLERY, LANGUAGES);
-        let show = json!({ "project": true, "action": true, "model": true, "time": false });
+        let show = json!({ "project": true, "sessions": false, "action": true, "model": true, "time": false });
         let send = |message: Value| apply(&message, &settings);
         send(json!({ "type": "update", "gif": "jade", "show": show, "activity": "listening", "buttons": [], "random": true, "every": 5, "playlist": ["cave"], "pause": 15 })).unwrap();
         send(json!({ "type": "disconnect" })).unwrap();

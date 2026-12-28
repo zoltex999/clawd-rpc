@@ -12,7 +12,7 @@
 
 Pokazuje projekt, bieżącą czynność, model i czas trwania oraz śledzi każdą sesję na żywo. Bez serwera i bez tokenu Discorda: wszystko dzieje się na komputerze.
 
-![Version](https://img.shields.io/badge/version-1.11.0-D97757)
+![Version](https://img.shields.io/badge/version-1.12.0-D97757)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Windows 10+](https://img.shields.io/badge/Windows-10%2B-0078D4)
 ![Rust](https://img.shields.io/badge/Rust-2024-B7410E?logo=rust&logoColor=white)
@@ -35,6 +35,7 @@ Pokazuje projekt, bieżącą czynność, model i czas trwania oraz śledzi każd
 <table>
 <tr><td width="56" align="center"><img src="../icons/library.svg" width="32" alt=""></td><td><b>65 GIF-ów z Clawdem</b><br>Malowidło jaskiniowe, haftowana naszywka, wełniana dzianina, ognisko… Wyszukiwarka znajduje GIF po nazwie.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/card.svg" width="32" alt=""></td><td><b>Karta do wyboru</b><br>Projekt, bieżącą czynność, model i czas trwania można pokazywać lub ukrywać osobno, z wiernym podglądem przed wysłaniem.</td></tr>
+<tr><td width="56" align="center"><img src="../icons/sessions.svg" width="32" alt=""></td><td><b>Sesja do wyboru</b><br>Karta pokazuje najnowszą sesję albo tę wybraną w aplikacji. Może też podawać liczbę otwartych sesji.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/activity.svg" width="32" alt=""></td><td><b>Typ aktywności</b><br>Gra, Słucha lub Ogląda, z tymi samymi ikonami co Discord na Macu.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/link.svg" width="32" alt=""></td><td><b>Przyciski</b><br>Do dwóch przycisków z tekstem i linkiem. Discord pokazuje je tylko innym, nigdy osobie, która je ustawia.</td></tr>
 <tr><td width="56" align="center"><img src="../icons/random.svg" width="32" alt=""></td><td><b>Losowy GIF</b><br>GIF zmienia się z każdą sesją Claude Code albo co 5, 15 lub 30 minut, z całej galerii lub z playlisty.</td></tr>
@@ -76,7 +77,7 @@ Jeśli karta się nie pojawia, włączyć udostępnianie aktywności w ustawieni
 | `clawd-rp stop` | usuwa kartę do następnej czynności Claude Code |
 | `clawd-rp uninstall` | usuwa narzędzie i jego hooki, zachowuje ustawienia |
 
-Aby usunąć wszystko, uruchomić `clawd-rp uninstall`, a następnie usunąć aplikację. W systemie Windows znajduje się ona w `%LOCALAPPDATA%\Programs\Clawd RPC`; pozostają też skrót w menu Start i folder `node-26.15.1` w `%USERPROFILE%\.clawd-rp`.
+Aby usunąć wszystko, kliknąć „Odinstaluj” w ustawieniach aplikacji. Znikają aplikacja, polecenie, hooki i kopia Node.js; ustawienia pozostają w `~/.clawd-rp`. `clawd-rp uninstall` robi to samo z terminala, ale nie usuwa aplikacji.
 
 ## Kompilacja
 
