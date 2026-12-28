@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { install, uninstall } from "../src/install.js";
-import { APPLICATION_ID, IS_WINDOWS, killListener, makeSandbox, NODE, ROOT, run, useHome, writeExecutable } from "./helpers.js";
+import { APPLICATION_ID, IS_LINUX, IS_WINDOWS, killListener, makeSandbox, NODE, ROOT, run, useHome, writeExecutable } from "./helpers.js";
 
 const EVENTS = [
   "SessionStart",
@@ -107,7 +107,7 @@ test("clawd-rp n'exécute jamais un node posé dans le dossier courant", { skip:
 test("la galerie installée s'ouvre depuis sa copie", async (t) => {
   const s = prepare(t);
   await s.install();
-  if (!IS_WINDOWS) writeExecutable(path.join(s.bin, "open"), "exit 0");
+  if (!IS_WINDOWS) writeExecutable(path.join(s.bin, IS_LINUX ? "xdg-open" : "open"), "exit 0");
   const script = path.join(s.runtime, "app", "bin", "clawd-rp.js");
   const { code, stdout, stderr } = await run(script, { args: ["gif"], env: s.env });
   assert.equal(code, 0, stderr);

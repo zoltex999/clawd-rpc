@@ -3,9 +3,9 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawn } from "node:child_process";
-import { IS_WINDOWS, NODE } from "../src/system.js";
+import { IS_LINUX, IS_WINDOWS, NODE } from "../src/system.js";
 
-export { IS_WINDOWS, NODE };
+export { IS_LINUX, IS_WINDOWS, NODE };
 export const ROOT = path.resolve(import.meta.dirname, "..");
 export const APPLICATION_ID = "123456789012345678";
 
@@ -38,7 +38,7 @@ export function makeSandbox(t, config = { applicationId: APPLICATION_ID, gif: "c
     : path.join(runtime, "daemon.sock");
   const env = IS_WINDOWS
     ? { USERPROFILE: home, CLAWD_RP_DISCORD: discord, PATH: [bin, process.env.PATH].join(";") }
-    : { HOME: home, TMPDIR: tmp, PATH: `${bin}:/usr/bin:/bin` };
+    : { HOME: home, TMPDIR: tmp, XDG_RUNTIME_DIR: tmp, PATH: `${bin}:/usr/bin:/bin` };
   t.after(async () => {
     await ask(socketPath, { type: "stop" }).catch(() => {});
     await sleep(100);
@@ -60,7 +60,7 @@ export function useHome(t, home) {
 
 export function killListener(port) {
   if (!IS_WINDOWS) {
-    process.kill(Number(execFileSync("/usr/sbin/lsof", ["-ti", `tcp:${port}`, "-sTCP:LISTEN"], { encoding: "utf8" })));
+    process.kill(Number(execFileSync(IS_LINUX ? "lsof" : "/usr/sbin/lsof", ["-ti", `tcp:${port}`, "-sTCP:LISTEN"], { encoding: "utf8" })));
     return;
   }
   const lines = execFileSync("netstat", ["-ano", "-p", "tcp"], { encoding: "utf8" }).split("\r\n");

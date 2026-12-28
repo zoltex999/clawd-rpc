@@ -8,7 +8,7 @@ import { fit, modelName, toolAction } from "../src/labels.js";
 import { closestGif, GIFS, gifName, gifUrl, isGif } from "../src/gifs.js";
 import { LANGUAGES, say } from "../src/languages.js";
 import { isHidden, resolveProject } from "../src/project.js";
-import { IS_WINDOWS, makeSandbox, useHome } from "./helpers.js";
+import { IS_LINUX, IS_WINDOWS, makeSandbox, useHome } from "./helpers.js";
 
 function assertProject(cwd, name, root) {
   const project = resolveProject(cwd);
@@ -199,7 +199,7 @@ test("un projet masqué couvre ses sous-dossiers, pas ses voisins", (t) => {
   assert.equal(isHidden(at("/a"), [path.normalize("/")]), false);
 });
 
-test("la casse tapée ne change pas la racine d'un projet", (t) => {
+test("la casse tapée ne change pas la racine d'un projet", { skip: IS_LINUX }, (t) => {
   const { base, home } = makeSandbox(t);
   useHome(t, home);
   const real = path.join(base, "Secret");

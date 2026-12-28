@@ -1,6 +1,6 @@
 {
   "name": "clawd-rp",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "description": "Shows Claude Code activity on Discord, with a Clawd GIF",
   "private": true,
   "type": "module",

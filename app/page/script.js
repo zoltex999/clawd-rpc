@@ -19,7 +19,9 @@ const icons = {
 };
 const EXAMPLE_AGE = 754_000;
 const AFTER_RESIZE = 120;
-const isWindows = document.documentElement.dataset.system === "windows";
+const EDGE = 5;
+const { system } = document.documentElement.dataset;
+const isMac = system === "macos";
 const find = (selector) => document.querySelector(selector);
 const gallery = find("#gallery");
 const search = find("#search");
@@ -530,21 +532,43 @@ find("header").addEventListener("mousedown", (event) => {
   event.preventDefault();
   if (event.target.id === "edge") send({ type: "stretch" });
   else if (event.detail === 2) zoom();
+  else if (system === "linux")
+    document.addEventListener("mousemove", ({ buttons }) => buttons === 1 && send({ type: "drag" }), { once: true });
   else send({ type: "drag" });
 });
 
 document.addEventListener("keydown", (event) => {
-  if (isWindows ? !event.ctrlKey || event.altKey : !event.metaKey) return;
+  if (isMac ? !event.metaKey : !event.ctrlKey || event.altKey) return;
   const field = document.activeElement.closest(".field");
   const command = { x: "cut", c: "copy", v: "paste", z: event.shiftKey ? "redo" : "undo" }[event.key.toLowerCase()];
   if (event.key === "q" || event.key === "w") send({ type: "quit" });
   else if (event.key === "m") send({ type: "minimize" });
   else if (event.key === "f") search.focus();
   else if (event.key === "a" && field) field.select();
-  else if (command && field && !isWindows) send({ type: "edit", command });
+  else if (command && field && isMac) send({ type: "edit", command });
   else return;
   event.preventDefault();
 });
+
+function findEdge({ clientX: x, clientY: y }) {
+  const side = (position, size, first, last) => (position < EDGE ? first : position >= size - EDGE ? last : "");
+  return side(y, innerHeight, "n", "s") + side(x, innerWidth, "w", "e");
+}
+
+if (system === "linux") {
+  document.addEventListener("mousemove", (event) => (document.documentElement.dataset.edge = findEdge(event)));
+  document.addEventListener(
+    "mousedown",
+    (event) => {
+      const edge = findEdge(event);
+      if (event.button || !edge) return;
+      event.preventDefault();
+      event.stopPropagation();
+      send({ type: "stretch", edge });
+    },
+    true,
+  );
+}
 
 document.addEventListener("contextmenu", (event) => event.preventDefault());
 translate("fr");

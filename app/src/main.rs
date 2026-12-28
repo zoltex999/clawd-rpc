@@ -1,20 +1,27 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
 mod daemon;
+#[cfg(target_os = "linux")]
+mod desktop;
 #[cfg(target_os = "macos")]
 mod discord;
 #[cfg(target_os = "macos")]
 mod keyboard;
+#[cfg(target_os = "linux")]
+mod linux;
 #[cfg(target_os = "macos")]
 mod objc;
 mod settings;
 #[cfg_attr(windows, path = "startup_windows.rs")]
+#[cfg_attr(target_os = "linux", path = "startup_linux.rs")]
 mod startup;
 mod uninstall;
 #[cfg(windows)]
 mod windows;
 
 use daemon::Daemon;
+#[cfg(target_os = "linux")]
+use linux::{free_area, without_frame};
 use serde_json::{Value, json};
 use settings::Settings;
 use std::path::PathBuf;
@@ -48,7 +55,9 @@ const CREAM: (u8, u8, u8, u8) = (251, 242, 223, 255);
 enum Action {
     Show(Value),
     Drag,
-    Stretch,
+    Stretch(ResizeDirection),
+    #[cfg(target_os = "linux")]
+    Front,
     Minimize,
     Zoom,
     Resize(bool),
@@ -67,6 +76,19 @@ fn apply(message: &Value, settings: &Settings) -> Result<(), Value> {
         "compact" => settings.shrink(message["enabled"] == true),
         "startup" => startup::set(message["enabled"] == true),
         _ => Ok(()),
+    }
+}
+
+fn edge(name: &Value) -> ResizeDirection {
+    match name.as_str().unwrap_or_default() {
+        "ne" => ResizeDirection::NorthEast,
+        "e" => ResizeDirection::East,
+        "se" => ResizeDirection::SouthEast,
+        "s" => ResizeDirection::South,
+        "sw" => ResizeDirection::SouthWest,
+        "w" => ResizeDirection::West,
+        "nw" => ResizeDirection::NorthWest,
+        _ => ResizeDirection::North,
     }
 }
 
@@ -196,6 +218,13 @@ fn main() -> wry::Result<()> {
         return Ok(());
     }
     let home = std::env::home_dir().expect("dossier personnel");
+    #[cfg(target_os = "linux")]
+    let claimed = match linux::claim(&desktop::cache(&home)) {
+        Ok(None) => return Ok(()),
+        claimed => claimed.ok().flatten(),
+    };
+    #[cfg(target_os = "linux")]
+    linux::avoid_blank_window();
     let daemon = Daemon::new(&home);
     let settings = Settings::new(home.join(".clawd-rp"), GALLERY, LANGUAGES);
 
@@ -221,7 +250,11 @@ fn main() -> wry::Result<()> {
 
     let (sender, messages) = channel();
     let buttons = event_loop.create_proxy();
-    let storage = cfg!(windows).then(|| home.join("AppData/Local/Clawd RPC"));
+    let storage = match std::env::consts::OS {
+        "windows" => Some(home.join("AppData/Local/Clawd RPC")),
+        "linux" => Some(home.join(".cache/clawd-rpc")),
+        _ => None,
+    };
     let mut context = WebContext::new(storage);
     let builder = WebViewBuilder::new_with_web_context(&mut context);
     #[cfg(windows)]
@@ -245,7 +278,7 @@ fn main() -> wry::Result<()> {
             };
             let action = match message["type"].as_str() {
                 Some("drag") => Action::Drag,
-                Some("stretch") => Action::Stretch,
+                Some("stretch") => Action::Stretch(edge(&message["edge"])),
                 Some("minimize") => Action::Minimize,
                 Some("zoom") => Action::Zoom,
                 #[cfg(target_os = "macos")]
@@ -262,8 +295,15 @@ fn main() -> wry::Result<()> {
         .with_navigation_handler(|url| {
             url == "about:blank" || (cfg!(windows) && url.starts_with("data:text/html"))
         })
-        .with_new_window_req_handler(|_, _| NewWindowResponse::Deny)
-        .build(&window)?;
+        .with_new_window_req_handler(|_, _| NewWindowResponse::Deny);
+    #[cfg(target_os = "linux")]
+    let webview = {
+        use tao::platform::unix::WindowExtUnix;
+        use wry::WebViewBuilderExtUnix;
+        webview.build_gtk(window.default_vbox().expect("fenêtre"))?
+    };
+    #[cfg(not(target_os = "linux"))]
+    let webview = webview.build(&window)?;
     #[cfg(windows)]
     window.set_visible(true);
 
@@ -271,10 +311,20 @@ fn main() -> wry::Result<()> {
     thread::spawn(move || {
         #[cfg(target_os = "macos")]
         let icons = json!(discord::icons(&home.join("Library/Application Support")));
-        #[cfg(windows)]
+        #[cfg(not(target_os = "macos"))]
         let icons = Value::Null;
         serve(messages, proxy, home, settings, daemon, icons)
     });
+
+    #[cfg(target_os = "linux")]
+    if let Some(listener) = claimed {
+        let proxy = event_loop.create_proxy();
+        thread::spawn(move || {
+            for _ in listener.incoming() {
+                let _ = proxy.send_event(Action::Front);
+            }
+        });
+    }
 
     let mut full = FULL;
     event_loop.run(move |event, _, control_flow| {
@@ -286,17 +336,22 @@ fn main() -> wry::Result<()> {
             Event::UserEvent(Action::Drag) => {
                 let _ = window.drag_window();
             }
-            Event::UserEvent(Action::Stretch) => {
-                let _ = window.drag_resize_window(ResizeDirection::North);
+            Event::UserEvent(Action::Stretch(edge)) => {
+                let _ = window.drag_resize_window(edge);
+            }
+            #[cfg(target_os = "linux")]
+            Event::UserEvent(Action::Front) => {
+                window.set_minimized(false);
+                window.set_focus();
             }
             Event::UserEvent(Action::Minimize) => window.set_minimized(true),
             Event::UserEvent(Action::Zoom) => window.set_maximized(!window.is_maximized()),
             Event::UserEvent(Action::Resize(true)) => {
                 if !window.is_maximized() {
-                    let size = if cfg!(windows) {
-                        window.inner_size()
-                    } else {
+                    let size = if cfg!(target_os = "macos") {
                         window.outer_size()
+                    } else {
+                        window.inner_size()
                     };
                     full = size.to_logical::<f64>(window.scale_factor()).into();
                 }

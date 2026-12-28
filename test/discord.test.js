@@ -5,14 +5,23 @@ import { APPLICATION_ID, fakeDiscord, frame, makeSandbox, sleep, waitFor } from 
 
 const card = (state) => ({ name: "Claude Code", type: 0, details: "projet", state });
 
-function client(t, address) {
+function client(t, ...addresses) {
   const logs = [];
-  const discord = createDiscord({ applicationId: APPLICATION_ID, address, log: (line) => logs.push(line) });
+  const discord = createDiscord({ applicationId: APPLICATION_ID, addresses, log: (line) => logs.push(line) });
   t.after(() => discord.close());
   return { discord, logs };
 }
 
 describe("client Discord", { concurrency: true }, () => {
+  test("Discord est trouvé dans n'importe lequel des dossiers connus", async (t) => {
+    const { discord: address } = makeSandbox(t);
+    const fake = await fakeDiscord(t, `${address}autre-`, 2);
+    const { discord } = client(t, address, `${address}autre-`);
+    discord.setCard(card("a"));
+    await waitFor(() => fake.updates.length === 1);
+    assert.equal(discord.status().accounts, 1);
+  });
+
   test("la carte part après READY, avec le pid et un nonce unique", async (t) => {
     const { discord: address } = makeSandbox(t);
     const fake = await fakeDiscord(t, address);

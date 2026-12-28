@@ -72,8 +72,9 @@ function deliver(line) {
 }
 
 function startDaemon() {
-  const { HOME, USERPROFILE, TMPDIR, PATH } = process.env;
-  const env = Object.fromEntries(Object.entries({ HOME, USERPROFILE, TMPDIR, PATH }).filter(([, value]) => value));
+  const { HOME, USERPROFILE, TMPDIR, XDG_RUNTIME_DIR, PATH } = process.env;
+  const known = { HOME, USERPROFILE, TMPDIR, XDG_RUNTIME_DIR, PATH };
+  const env = Object.fromEntries(Object.entries(known).filter(([, value]) => value));
   const daemon = spawn(NODE, [path.join(import.meta.dirname, "daemon.js")], {
     cwd: "/",
     detached: true,

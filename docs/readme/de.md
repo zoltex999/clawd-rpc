@@ -8,20 +8,22 @@
 
 # Clawd RPC
 
-**Die Aktivität von Claude Code auf Discord für macOS und Windows**
+**Die Aktivität von Claude Code auf Discord für macOS, Windows und Linux**
 
 Zeigt das Projekt, die aktuelle Aktion, das Modell und die verstrichene Zeit und verfolgt jede Sitzung live. Kein Server, kein Discord-Token: Alles läuft auf dem Computer.
 
-![Version](https://img.shields.io/badge/version-1.12.0-D97757)
+![Version](https://img.shields.io/badge/version-1.13.0-D97757)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Windows 10+](https://img.shields.io/badge/Windows-10%2B-0078D4)
+![Linux](https://img.shields.io/badge/Linux-beta-FCC624?logo=linux&logoColor=black)
 ![Rust](https://img.shields.io/badge/Rust-2024-B7410E?logo=rust&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22%2B-5FA04E?logo=nodedotjs&logoColor=white)
 [![License](https://img.shields.io/badge/license-PolyForm%20NC-lightgrey)](../../LICENSE.md)
 
 <br>
-<a href="https://github.com/zoltex999/clawd-rpc/releases/latest"><img src="../buttons/mac-de.svg" height="54" alt="Installieren auf Mac"></a>
-<a href="https://github.com/zoltex999/clawd-rpc/releases/latest"><img src="../buttons/windows-de.svg" height="54" alt="Installieren auf Windows"></a>
+<a href="https://github.com/zoltex999/clawd-rpc/releases/latest"><img src="../buttons/mac-de.svg" height="46" alt="Installieren auf Mac"></a>
+<a href="https://github.com/zoltex999/clawd-rpc/releases/latest"><img src="../buttons/windows-de.svg" height="46" alt="Installieren auf Windows"></a>
+<a href="https://github.com/zoltex999/clawd-rpc/releases/latest"><img src="../buttons/linux-de.svg" height="46" alt="Installieren auf Linux"></a>
 <br><br>
 
 <img src="../screenshots/de.webp" width="100%" alt="Das Fenster von Clawd RPC: links die Vorschau der Discord-Karte und die Einstellungen, rechts die Galerie mit Clawd-GIFs">
@@ -59,6 +61,8 @@ Discord und Claude Code werden benötigt. Alles andere bringt der Installer mit,
 
 **Windows**: [Clawd-RPC-Installer-Windows.exe](https://github.com/zoltex999/clawd-rpc/releases/latest/download/Clawd-RPC-Installer-Windows.exe) herunterladen, öffnen und auf „Installieren“ klicken. Die App erscheint im Startmenü.
 
+**Linux** (Beta, Intel oder AMD mit 64 Bit): [Clawd-RPC-Installer-Linux.tar.gz](https://github.com/zoltex999/clawd-rpc/releases/latest/download/Clawd-RPC-Installer-Linux.tar.gz) herunterladen, entpacken, in einem Terminal in diesem Ordner `./install.sh` starten und auf „Installieren“ klicken. WebKitGTK 4.1 ist erforderlich: Fehlt es, nennt das Skript den passenden Befehl. Die App erscheint im Anwendungsmenü.
+
 Der Installer ist nicht signiert. Wenn Windows warnt, auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“ klicken. Wenn macOS ihn blockiert, ihn in den Systemeinstellungen unter „Datenschutz & Sicherheit“ erlauben.
 
 Die Installation trägt ihre Hooks in `~/.claude/settings.json` ein, nachdem sie eine Kopie davon erstellt hat, und legt den Befehl `clawd-rp` an. Eine neue Version wird über die alte installiert, ohne dass Einstellungen verloren gehen. Die App aktualisiert sich nie von selbst.
@@ -81,10 +85,11 @@ Um alles zu entfernen, in den Einstellungen der App auf „Deinstallieren“ kli
 
 ## Kompilieren
 
-Voraussetzungen: macOS 14 oder Windows 10, Node.js 22 und Rust.
+Voraussetzungen: macOS 14, Windows 10 oder ein aktuelles Linux mit `libwebkit2gtk-4.1-dev`, Node.js 22 und Rust.
 
 ```sh
-app/build-installer.sh
+app/build-installer.sh        # macOS
+app/build-installer-linux.sh  # Linux
 ```
 
 ```powershell
@@ -98,7 +103,7 @@ node --test
 cargo test --manifest-path app/Cargo.toml
 ```
 
-Die Tests verwenden ein nachgebildetes Discord und einen temporären Benutzerordner: Sie berühren weder Discord noch die Einstellungen. `src` und `bin` enthalten das Tool, `app` enthält die App, und `shared` enthält die GIFs, Texte und die Schrift, die beide nutzen. GitHub Actions führt die Tests auch unter Windows aus und baut dort die App; [die Unterschiede zwischen Mac und Windows](../windows.md) sind separat beschrieben (auf Englisch).
+Die Tests verwenden ein nachgebildetes Discord und einen temporären Benutzerordner: Sie berühren weder Discord noch die Einstellungen. `src` und `bin` enthalten das Tool, `app` enthält die App, und `shared` enthält die GIFs, Texte und die Schrift, die beide nutzen. GitHub Actions führt die Tests auch unter Windows und Linux aus und baut dort die App; [die Unterschiede zwischen den drei Systemen](../systems.md) sind separat beschrieben (auf Englisch).
 
 ## Technik
 
@@ -108,6 +113,6 @@ Rust, tao, wry, Node.js ohne Abhängigkeiten, Hooks von Claude Code, Discord IPC
 
 Quellcode unter [PolyForm Noncommercial 1.0.0](../../LICENSE.md): Nutzung, Änderung und Weitergabe sind frei, ausgenommen jede kommerzielle Nutzung. Copyright Zoltex.
 
-Schriften [SN Pro, Hanken Grotesk und Overpass Mono](../../licenses/fonts.txt) unter der SIL Open Font License 1.1. Ersatzsymbole von [Material Design](../../licenses/material-icons.txt) unter der Apache-2.0-Lizenz. App und Installer enthalten [Rust-Bibliotheken](../../licenses/rust.txt), jede unter ihrer eigenen Lizenz. Die Symbole von Discord sind nicht in diesem Repository: Auf dem Mac liest die App sie aus dem Cache von Discord, unter Windows zeigt sie die Ersatzsymbole.
+Schriften [SN Pro, Hanken Grotesk und Overpass Mono](../../licenses/fonts.txt) unter der SIL Open Font License 1.1. Ersatzsymbole von [Material Design](../../licenses/material-icons.txt) unter der Apache-2.0-Lizenz. App und Installer enthalten [Rust-Bibliotheken](../../licenses/rust.txt), jede unter ihrer eigenen Lizenz. Die Symbole von Discord sind nicht in diesem Repository: Auf dem Mac liest die App sie aus dem Cache von Discord, unter Windows und Linux zeigt sie die Ersatzsymbole.
 
 Clawd und Claude gehören Anthropic. Die GIFs und das Symbol sind inoffizielle Fan-Kreationen, die nicht unter die Lizenz des Codes fallen. Die Idee zu sechs GIFs stammt aus [Claude-Mascot-Style-Gallery](https://github.com/henrik-thevibe/Claude-Mascot-Style-Gallery). Discord ist eine Marke von Discord Inc. Dieses Projekt steht in keiner Verbindung zu Anthropic oder Discord.

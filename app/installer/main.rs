@@ -1,5 +1,8 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
+#[cfg(target_os = "linux")]
+#[path = "../src/desktop.rs"]
+mod desktop;
 mod setup;
 
 use serde_json::{Value, json};
@@ -112,8 +115,17 @@ fn main() -> wry::Result<()> {
         .with_navigation_handler(|url| {
             url == "about:blank" || (cfg!(windows) && url.starts_with("data:text/html"))
         })
-        .with_new_window_req_handler(|_, _| NewWindowResponse::Deny)
-        .build(&window)?;
+        .with_new_window_req_handler(|_, _| NewWindowResponse::Deny);
+    #[cfg(target_os = "linux")]
+    let webview = {
+        use tao::platform::unix::WindowExtUnix;
+        use wry::WebViewBuilderExtUnix;
+        webview
+            .with_incognito(true)
+            .build_gtk(window.default_vbox().expect("fenêtre"))?
+    };
+    #[cfg(not(target_os = "linux"))]
+    let webview = webview.build(&window)?;
 
     event_loop.run(move |event, _, control_flow| {
         let _ = &window;

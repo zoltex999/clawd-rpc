@@ -6,10 +6,10 @@ use std::process::{Command, Stdio};
 
 const PAYLOAD: &[u8] = include_bytes!("../target/payload.tar.gz");
 const APPLICATION_ID: &str = "1586716656032419972";
-const APP: &str = if cfg!(windows) {
-    "Clawd RPC.exe"
-} else {
-    "Clawd RPC.app"
+const APP: &str = match std::env::consts::OS.as_bytes() {
+    b"windows" => "Clawd RPC.exe",
+    b"linux" => "clawd-rpc",
+    _ => "Clawd RPC.app",
 };
 const NODE: &str = if cfg!(windows) { "node.exe" } else { "node" };
 
@@ -42,6 +42,8 @@ impl Setup {
     pub fn new(home: PathBuf) -> Self {
         let apps = if cfg!(windows) {
             home.join("AppData/Local/Programs/Clawd RPC")
+        } else if cfg!(target_os = "linux") {
+            home.join(".local/share")
         } else if can_write(Path::new("/Applications")) {
             PathBuf::from("/Applications")
         } else {
@@ -55,12 +57,14 @@ impl Setup {
     }
 
     pub fn open(&self) -> io::Result<()> {
-        let mut command = if cfg!(windows) {
-            Command::new(self.app())
-        } else {
-            let mut open = Command::new("/usr/bin/open");
-            open.arg(self.app());
-            open
+        let mut command = match std::env::consts::OS {
+            "windows" => Command::new(self.app()),
+            "linux" => Command::new(self.app().join("clawd-rpc")),
+            _ => {
+                let mut open = Command::new("/usr/bin/open");
+                open.arg(self.app());
+                open
+            }
         };
         command.spawn().map(drop)
     }
@@ -85,6 +89,8 @@ impl Setup {
         replace(&staging.0.join(APP), &self.app(), &staging.0.join("old"))?;
         #[cfg(windows)]
         self.add_to_start_menu()?;
+        #[cfg(target_os = "linux")]
+        self.add_to_app_menu()?;
         Ok(())
     }
 
@@ -118,6 +124,13 @@ impl Setup {
             folders.extend(["/opt/homebrew/bin", "/usr/local/bin"].map(PathBuf::from));
         }
         std::env::join_paths(folders).map_err(|error| Failure::Other(error.to_string()))
+    }
+
+    #[cfg(target_os = "linux")]
+    fn add_to_app_menu(&self) -> io::Result<()> {
+        let entry = crate::desktop::menu_entry(&self.home);
+        fs::create_dir_all(entry.with_file_name(""))?;
+        fs::write(entry, crate::desktop::entry(&self.home))
     }
 
     #[cfg(windows)]
@@ -196,7 +209,11 @@ fn is_open(app: &Path) -> bool {
 
 #[cfg(unix)]
 fn is_open(app: &Path) -> bool {
-    let program = app.join("Contents/MacOS/clawd");
+    let program = app.join(if cfg!(target_os = "macos") {
+        "Contents/MacOS/clawd"
+    } else {
+        "clawd-rpc"
+    });
     Command::new("/usr/bin/pgrep")
         .arg("-fx")
         .arg(program)
@@ -298,6 +315,12 @@ mod tests {
         if cfg!(windows) {
             let menu = "AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Clawd RPC.lnk";
             assert!(home.join(menu).exists());
+        }
+        if cfg!(target_os = "linux") {
+            assert!(setup.app().join("clawd-rpc").exists());
+            assert!(setup.app().join("icon.png").exists());
+            let menu = home.join(".local/share/applications/clawd-rpc.desktop");
+            assert!(menu.exists());
         }
 
         let mine = r#"{"applicationId":"123456789012345678","gif":"jade"}"#;

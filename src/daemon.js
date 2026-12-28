@@ -4,7 +4,7 @@ import { readConfig, runtimePath } from "./config.js";
 import { createDiscord } from "./discord.js";
 import { resolveProject } from "./project.js";
 import { applyEvent, buildCard, changeGifs, createStore, describeSessions, shouldExit, tick } from "./sessions.js";
-import { daemonAddress, discordAddress, identify, IS_WINDOWS } from "./system.js";
+import { daemonAddress, discordAddresses, identify, IS_WINDOWS } from "./system.js";
 
 const TICK = 5000;
 const SETTLE = 250;
@@ -48,7 +48,7 @@ function connect() {
   discord?.close();
   discord = null;
   if (!settled || !config?.applicationId || !config.connected) return;
-  discord = createDiscord({ applicationId: config.applicationId, address: discordAddress(), log });
+  discord = createDiscord({ applicationId: config.applicationId, addresses: discordAddresses(), log });
 }
 
 function loadConfig() {

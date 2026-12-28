@@ -99,19 +99,19 @@ h1 {
   font-weight: 700;
 }
 
-[data-system="windows"] header {
+:root:not([data-system="macos"]) header {
   padding: 0 4px 0 6px;
 }
 
-[data-system="windows"] header button {
+:root:not([data-system="macos"]) header button {
   order: 1;
 }
 
-[data-system="windows"] header [data-action="quit"] {
+:root:not([data-system="macos"]) header [data-action="quit"] {
   order: 2;
 }
 
-[data-system="windows"] h1 {
+:root:not([data-system="macos"]) h1 {
   margin-right: auto;
 }
 
@@ -126,6 +126,22 @@ h1 {
 [data-system="windows"] #edge {
   display: block;
   pointer-events: auto;
+}
+
+:is([data-edge="n"], [data-edge="s"]) * {
+  cursor: ns-resize !important;
+}
+
+:is([data-edge="w"], [data-edge="e"]) * {
+  cursor: ew-resize !important;
+}
+
+:is([data-edge="nw"], [data-edge="se"]) * {
+  cursor: nwse-resize !important;
+}
+
+:is([data-edge="ne"], [data-edge="sw"]) * {
+  cursor: nesw-resize !important;
 }
 
 header button:focus-visible {

@@ -4,12 +4,12 @@ import http from "node:http";
 import path from "node:path";
 import { describe, test } from "node:test";
 import { GIFS, gifName, gifUrl } from "../src/gifs.js";
-import { IS_WINDOWS, killListener, makeSandbox, run, waitFor, writeExecutable } from "./helpers.js";
+import { IS_LINUX, IS_WINDOWS, killListener, makeSandbox, run, waitFor, writeExecutable } from "./helpers.js";
 
 async function openPicker(t, config) {
   const sandbox = makeSandbox(t, config);
   const opened = path.join(sandbox.base, "ouvert");
-  if (!IS_WINDOWS) writeExecutable(path.join(sandbox.bin, "open"), `echo "$1" > "${opened}"`);
+  if (!IS_WINDOWS) writeExecutable(path.join(sandbox.bin, IS_LINUX ? "xdg-open" : "open"), `echo "$1" > "${opened}"`);
   const result = await run("bin/clawd-rp.js", { args: ["gif"], env: sandbox.env });
   assert.equal(result.code, 0, result.stderr);
   const url = new URL(result.stdout.match(/http:\S+/)[0]);

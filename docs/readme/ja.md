@@ -8,20 +8,22 @@
 
 # Clawd RPC
 
-**Claude Codeの作業状況をDiscordに表示（macOS・Windows対応）**
+**Claude Codeの作業状況をDiscordに表示（macOS・Windows・Linux対応）**
 
 プロジェクト、現在の作業、モデル、経過時間を表示し、すべてのセッションをリアルタイムで追跡します。サーバーもDiscordトークンも不要で、すべてコンピュータ上で動作します。
 
-![Version](https://img.shields.io/badge/version-1.12.0-D97757)
+![Version](https://img.shields.io/badge/version-1.13.0-D97757)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Windows 10+](https://img.shields.io/badge/Windows-10%2B-0078D4)
+![Linux](https://img.shields.io/badge/Linux-beta-FCC624?logo=linux&logoColor=black)
 ![Rust](https://img.shields.io/badge/Rust-2024-B7410E?logo=rust&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22%2B-5FA04E?logo=nodedotjs&logoColor=white)
 [![License](https://img.shields.io/badge/license-PolyForm%20NC-lightgrey)](../../LICENSE.md)
 
 <br>
-<a href="https://github.com/zoltex999/clawd-rpc/releases/latest"><img src="../buttons/mac-ja.svg" height="54" alt="インストール： Mac"></a>
-<a href="https://github.com/zoltex999/clawd-rpc/releases/latest"><img src="../buttons/windows-ja.svg" height="54" alt="インストール： Windows"></a>
+<a href="https://github.com/zoltex999/clawd-rpc/releases/latest"><img src="../buttons/mac-ja.svg" height="46" alt="インストール： Mac"></a>
+<a href="https://github.com/zoltex999/clawd-rpc/releases/latest"><img src="../buttons/windows-ja.svg" height="46" alt="インストール： Windows"></a>
+<a href="https://github.com/zoltex999/clawd-rpc/releases/latest"><img src="../buttons/linux-ja.svg" height="46" alt="インストール： Linux"></a>
 <br><br>
 
 <img src="../screenshots/ja.webp" width="100%" alt="Clawd RPCのウィンドウ。左にDiscordカードのプレビューと設定、右にClawdのGIFギャラリー">
@@ -59,6 +61,8 @@ DiscordとClaude Codeが必要です。それ以外はインストーラーが�
 
 **Windows**：[Clawd-RPC-Installer-Windows.exe](https://github.com/zoltex999/clawd-rpc/releases/latest/download/Clawd-RPC-Installer-Windows.exe) をダウンロードして開き、「インストール」をクリックします。アプリはスタートメニューに表示されます。
 
+**Linux**（ベータ版、64ビットのIntelまたはAMD）：[Clawd-RPC-Installer-Linux.tar.gz](https://github.com/zoltex999/clawd-rpc/releases/latest/download/Clawd-RPC-Installer-Linux.tar.gz) をダウンロードして展開し、そのフォルダで開いたターミナルで `./install.sh` を実行して「インストール」をクリックします。WebKitGTK 4.1が必要です。ない場合は、追加するためのコマンドをスクリプトが表示します。アプリはアプリケーションメニューに表示されます。
+
 インストーラーは署名されていません。Windowsで警告が出たら「詳細情報」、続いて「実行」をクリックしてください。macOSでブロックされたら、システム設定の「プライバシーとセキュリティ」で許可してください。
 
 インストール時に `~/.claude/settings.json` のコピーを作成してからフックを追加し、`clawd-rp` コマンドを作成します。新しいバージョンは設定を保ったまま上書きインストールできます。アプリが自動で更新されることはありません。
@@ -81,10 +85,11 @@ DiscordとClaude Codeが必要です。それ以外はインストーラーが�
 
 ## ビルド
 
-必要なもの：macOS 14 または Windows 10、Node.js 22、Rust。
+必要なもの：macOS 14、Windows 10、または `libwebkit2gtk-4.1-dev` を入れた新しめのLinux、Node.js 22、Rust。
 
 ```sh
-app/build-installer.sh
+app/build-installer.sh        # macOS
+app/build-installer-linux.sh  # Linux
 ```
 
 ```powershell
@@ -98,7 +103,7 @@ node --test
 cargo test --manifest-path app/Cargo.toml
 ```
 
-テストは偽のDiscordと一時的なホームフォルダを使うため、Discordにも設定にも影響しません。`src` と `bin` にツール、`app` にアプリ、`shared` に両方で使うGIF、テキスト、フォントが入っています。GitHub ActionsがWindowsでもテストを実行し、アプリをビルドします。[MacとWindowsの違い](../windows.md)は別のページ（英語）で説明しています。
+テストは偽のDiscordと一時的なホームフォルダを使うため、Discordにも設定にも影響しません。`src` と `bin` にツール、`app` にアプリ、`shared` に両方で使うGIF、テキスト、フォントが入っています。GitHub ActionsがWindowsとLinuxでもテストを実行し、アプリをビルドします。[3つのシステムの違い](../systems.md)は別のページ（英語）で説明しています。
 
 ## 使用技術
 
@@ -108,6 +113,6 @@ Rust、tao、wry、依存パッケージなしのNode.js、Claude Codeのフッ�
 
 ソースコードは [PolyForm Noncommercial 1.0.0](../../LICENSE.md) で公開しています。商用利用を除き、自由に使用、改変、再配布できます。Copyright Zoltex.
 
-フォント [SN Pro、Hanken Grotesk、Overpass Mono](../../licenses/fonts.txt) は SIL Open Font License 1.1、代替アイコン [Material Design](../../licenses/material-icons.txt) は Apache 2.0 ライセンスです。アプリとインストーラーには [Rustライブラリ](../../licenses/rust.txt) が含まれ、それぞれのライセンスに従います。Discordのアイコンはこのリポジトリに含まれていません。MacではアプリがDiscordのキャッシュから読み込み、Windowsでは代替アイコンを表示します。
+フォント [SN Pro、Hanken Grotesk、Overpass Mono](../../licenses/fonts.txt) は SIL Open Font License 1.1、代替アイコン [Material Design](../../licenses/material-icons.txt) は Apache 2.0 ライセンスです。アプリとインストーラーには [Rustライブラリ](../../licenses/rust.txt) が含まれ、それぞれのライセンスに従います。Discordのアイコンはこのリポジトリに含まれていません。MacではアプリがDiscordのキャッシュから読み込み、WindowsとLinuxでは代替アイコンを表示します。
 
 ClawdとClaudeはAnthropicに帰属します。GIFとアイコンは非公式のファン作品で、コードのライセンスの対象外です。6つのGIFのアイデアは [Claude-Mascot-Style-Gallery](https://github.com/henrik-thevibe/Claude-Mascot-Style-Gallery) によるものです。DiscordはDiscord Inc.の商標です。このプロジェクトはAnthropicともDiscordとも関係ありません。

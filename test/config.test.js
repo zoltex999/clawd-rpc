@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { readConfig, runtimePath, writeConfig } from "../src/config.js";
-import { IS_WINDOWS, makeSandbox, useHome } from "./helpers.js";
+import { IS_LINUX, IS_WINDOWS, makeSandbox, useHome } from "./helpers.js";
 
 const SHOW = { project: true, sessions: true, action: true, model: true, time: true };
 
@@ -44,7 +44,7 @@ test("un fichier abîmé est refusé pour ne pas perdre la liste masquée", (t) 
   assert.throws(readConfig, /config\.json/);
 });
 
-test("un dossier masqué écrit autrement est ramené à son vrai chemin", (t) => {
+test("un dossier masqué écrit autrement est ramené à son vrai chemin", { skip: IS_LINUX }, (t) => {
   const { base } = useSandbox(t, null);
   fs.mkdirSync(path.join(base, "Secret"));
   writeConfig({ applicationId: null, gif: "campfire", hidden: [path.join(base, "sECRET")] });

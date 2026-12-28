@@ -75,6 +75,17 @@ fn remove_app(_: &Path, program: &Path) -> io::Result<()> {
     bundle.map_or(Ok(()), fs::remove_dir_all)
 }
 
+#[cfg(target_os = "linux")]
+fn remove_app(home: &Path, program: &Path) -> io::Result<()> {
+    let folder = crate::desktop::folder(home);
+    if program.parent() != Some(&folder) {
+        return Ok(());
+    }
+    let _ = fs::remove_file(crate::desktop::menu_entry(home));
+    let _ = fs::remove_dir_all(crate::desktop::cache(home));
+    fs::remove_dir_all(folder)
+}
+
 #[cfg(windows)]
 fn remove_app(home: &Path, program: &Path) -> io::Result<()> {
     let menu = "AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Clawd RPC.lnk";
@@ -204,6 +215,23 @@ mod tests {
         assert_eq!(calls.get(), 2);
         let error = run(home, &program, forget).unwrap_err();
         assert!(error["detail"].as_str().unwrap().contains("Clawd RPC.app"));
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_app_goes_with_its_menu_entry() {
+        let home = sandbox("app");
+        let home = &home.0;
+        let folder = crate::desktop::folder(home);
+        let program = put(folder.join("clawd-rpc"), "");
+        let entry = put(crate::desktop::menu_entry(home), "");
+        let neighbour = put(home.join(".local/share/applications/autre.desktop"), "");
+        run(home, &home.join("ailleurs/clawd-rpc"), || ()).unwrap();
+        assert!(program.exists() && entry.exists());
+        run(home, &program, || ()).unwrap();
+        assert!(!folder.exists() && !entry.exists());
+        assert!(neighbour.exists());
+        assert!(run(home, &program, || ()).is_err());
     }
 
     #[test]

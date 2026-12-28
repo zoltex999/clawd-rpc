@@ -44,7 +44,7 @@ function createReader(onFrame) {
   };
 }
 
-export function createDiscord({ applicationId, address, log }) {
+export function createDiscord({ applicationId, addresses, log }) {
   const links = new Map();
   const duplicates = new Map();
   let card = null;
@@ -124,8 +124,8 @@ export function createDiscord({ applicationId, address, log }) {
   }
 
   function scan() {
-    for (let index = 0; index < SOCKET_COUNT; index += 1) {
-      const file = `${address}${index}`;
+    const files = addresses.flatMap((address) => Array.from({ length: SOCKET_COUNT }, (_, index) => address + index));
+    for (const file of files) {
       const id = identify(file);
       if (!id) duplicates.delete(file);
       if (id && !links.has(file) && duplicates.get(file)?.inode !== id) open(file, id);
