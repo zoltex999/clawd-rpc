@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { DEFAULT_GIF, isGif } from "./gifs.js";
 import { ACTIVITY_TYPES, isButton } from "./labels.js";
-import { DEFAULT_LANGUAGE, isLanguage, say } from "./languages.js";
+import { isLanguage, say, systemLanguage } from "./languages.js";
 import { realPath } from "./project.js";
 import { daemonAddress, identify } from "./system.js";
 
@@ -48,7 +48,7 @@ export function readConfig() {
       session: null,
       compact: false,
       connected: true,
-      language: DEFAULT_LANGUAGE,
+      language: systemLanguage(),
     };
   }
   let data;
@@ -58,7 +58,7 @@ export function readConfig() {
     data = null;
   }
   const { hidden = [], show = {}, connected = true } = data ?? {};
-  const language = isLanguage(data?.language) ? data.language : DEFAULT_LANGUAGE;
+  const language = isLanguage(data?.language) ? data.language : systemLanguage();
   const isHiddenValid = Array.isArray(hidden) && hidden.every((entry) => typeof entry === "string");
   if (!data || !isHiddenValid || !isShow(show) || typeof connected !== "boolean") {
     throw new Error(say(language, "damaged", file));
@@ -87,7 +87,7 @@ export function translate(key, ...values) {
   try {
     language = readConfig().language;
   } catch {
-    language = DEFAULT_LANGUAGE;
+    language = systemLanguage();
   }
   return say(language, key, ...values);
 }

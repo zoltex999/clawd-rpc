@@ -312,7 +312,7 @@ function receive(state) {
   }
   const { settings, error } = state;
   if (document.body.classList.contains("loading")) reveal();
-  translate(settings?.language ?? language ?? "fr");
+  translate(settings?.language ?? language);
   if (!settings) {
     showProblem(say(error.text, error.detail));
     return;
@@ -571,5 +571,5 @@ if (system === "linux") {
 }
 
 document.addEventListener("contextmenu", (event) => event.preventDefault());
-translate("fr");
+translate(navigator.languages.map((tag) => tag.slice(0, 2)).find((tag) => languages[tag]) ?? "en");
 send({ type: "ready" });

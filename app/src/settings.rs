@@ -12,7 +12,6 @@ const DELAYS: [u64; 4] = [0, 5, 15, 30];
 const MAX_BUTTONS: usize = 2;
 const MAX_SESSION: usize = 128;
 const DEFAULT_GIF: &str = "campfire";
-const DEFAULT_LANGUAGE: &str = "fr";
 
 pub fn failure(text: &str, detail: impl Display) -> Value {
     json!({ "text": text, "detail": detail.to_string() })
@@ -136,7 +135,7 @@ impl Settings {
         }
         Ok(json!({
             "gif": known("gif", &self.gifs, DEFAULT_GIF),
-            "language": known("language", &self.languages, DEFAULT_LANGUAGE),
+            "language": config.get("language").filter(|code| self.languages.iter().any(|known| *code == known)),
             "show": shown,
             "activity": known("activity", &ACTIVITIES.map(String::from), ACTIVITIES[0]),
             "buttons": buttons,
@@ -274,7 +273,7 @@ mod tests {
     fn missing_file_gives_defaults() {
         let expected = json!({
             "gif": "campfire",
-            "language": "fr",
+            "language": null,
             "show": show(true),
             "activity": "playing",
             "buttons": [],
@@ -366,7 +365,7 @@ mod tests {
         );
         let view = settings.view().unwrap();
         assert_eq!(view["gif"], json!("campfire"));
-        assert_eq!(view["language"], json!("fr"));
+        assert_eq!(view["language"], Value::Null);
         assert_eq!(view["activity"], json!("playing"));
         assert_eq!(view["buttons"], json!([]));
         assert_eq!(view["random"], json!(false));

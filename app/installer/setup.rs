@@ -69,7 +69,7 @@ impl Setup {
         command.spawn().map(drop)
     }
 
-    pub fn run(&self, tell: impl Fn(&str)) -> Result<(), Failure> {
+    pub fn run(&self, language: &str, tell: impl Fn(&str)) -> Result<(), Failure> {
         if is_open(&self.app()) {
             return Err(Failure::IsOpen);
         }
@@ -82,7 +82,7 @@ impl Setup {
         let node = keep_node(&staging.0, &runtime)?;
 
         tell("installerClaude");
-        self.install_tool(&node, &staging.0.join("tool"))?;
+        self.install_tool(&node, &staging.0.join("tool"), language)?;
 
         tell("installerApp");
         fs::create_dir_all(&self.apps)?;
@@ -94,7 +94,7 @@ impl Setup {
         Ok(())
     }
 
-    fn install_tool(&self, node: &Path, tool: &Path) -> Result<(), Failure> {
+    fn install_tool(&self, node: &Path, tool: &Path, language: &str) -> Result<(), Failure> {
         let config = fs::read_to_string(self.home.join(".clawd-rp/config.json"));
         let is_known = config
             .ok()
@@ -109,6 +109,7 @@ impl Setup {
                 if cfg!(windows) { "USERPROFILE" } else { "HOME" },
                 &self.home,
             )
+            .env("CLAWD_RP_LANGUAGE", language)
             .env("PATH", self.path()?);
         if !is_known {
             command.args(["--app-id", APPLICATION_ID]);
@@ -282,7 +283,7 @@ mod tests {
             apps,
         };
         let steps = RefCell::new(Vec::new());
-        let run = || setup.run(|step| steps.borrow_mut().push(step.to_string()));
+        let run = || setup.run("de", |step| steps.borrow_mut().push(step.to_string()));
         let read = |file: &str| -> Value {
             serde_json::from_str(&fs::read_to_string(home.join(file)).unwrap()).unwrap()
         };
@@ -297,6 +298,7 @@ mod tests {
             read(".clawd-rp/config.json")["applicationId"],
             APPLICATION_ID
         );
+        assert_eq!(read(".clawd-rp/config.json")["language"], "de");
         let settings = read(".claude/settings.json");
         let hook = &settings["hooks"]["Stop"][0]["hooks"][0];
         let node = Path::new(hook["command"].as_str().unwrap());

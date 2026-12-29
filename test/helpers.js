@@ -37,8 +37,8 @@ export function makeSandbox(t, config = { applicationId: APPLICATION_ID, gif: "c
     ? `\\\\.\\pipe\\clawd-rp-${home.replace(/[\\/:]/g, "-")}`
     : path.join(runtime, "daemon.sock");
   const env = IS_WINDOWS
-    ? { USERPROFILE: home, CLAWD_RP_DISCORD: discord, PATH: [bin, process.env.PATH].join(";") }
-    : { HOME: home, TMPDIR: tmp, XDG_RUNTIME_DIR: tmp, PATH: `${bin}:/usr/bin:/bin` };
+    ? { USERPROFILE: home, CLAWD_RP_DISCORD: discord, CLAWD_RP_LANGUAGE: "fr", PATH: [bin, process.env.PATH].join(";") }
+    : { HOME: home, TMPDIR: tmp, XDG_RUNTIME_DIR: tmp, CLAWD_RP_LANGUAGE: "fr", PATH: `${bin}:/usr/bin:/bin` };
   t.after(async () => {
     await ask(socketPath, { type: "stop" }).catch(() => {});
     await sleep(100);
@@ -52,10 +52,15 @@ export function writeExecutable(file, lines) {
 }
 
 export function useHome(t, home) {
-  const key = IS_WINDOWS ? "USERPROFILE" : "HOME";
-  const previous = process.env[key];
-  process.env[key] = home;
-  t.after(() => (process.env[key] = previous));
+  const wanted = { [IS_WINDOWS ? "USERPROFILE" : "HOME"]: home, CLAWD_RP_LANGUAGE: "fr" };
+  const previous = { ...process.env };
+  Object.assign(process.env, wanted);
+  t.after(() => {
+    for (const key of Object.keys(wanted)) {
+      if (key in previous) process.env[key] = previous[key];
+      else delete process.env[key];
+    }
+  });
 }
 
 export function killListener(port) {

@@ -12,7 +12,7 @@
 
 Shows the project, the current action, the model and the elapsed time, and follows every session live. No server, no Discord token: everything happens on the computer.
 
-![Version](https://img.shields.io/badge/version-1.13.0-D97757)
+![Version](https://img.shields.io/badge/version-1.13.1-D97757)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Windows 10+](https://img.shields.io/badge/Windows-10%2B-0078D4)
 ![Linux](https://img.shields.io/badge/Linux-beta-FCC624?logo=linux&logoColor=black)

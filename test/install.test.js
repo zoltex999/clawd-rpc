@@ -88,6 +88,16 @@ test("une installation neuve crée tout ce qu'il faut", async (t) => {
   assert.deepEqual(s.backups(), []);
 });
 
+test("la première installation retient la langue de l'ordinateur, les suivantes la gardent", async (t) => {
+  const s = prepare(t);
+  const read = () => JSON.parse(fs.readFileSync(path.join(s.runtime, "config.json"), "utf8")).language;
+  for (const system of ["pt-BR", "de-DE"]) {
+    process.env.CLAWD_RP_LANGUAGE = system;
+    await s.install();
+    assert.equal(read(), "pt");
+  }
+});
+
 test("le hook installé fonctionne depuis sa copie", async (t) => {
   const s = prepare(t);
   await s.install();

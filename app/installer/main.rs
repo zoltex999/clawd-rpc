@@ -40,8 +40,8 @@ fn add_webview() {
     let _ = std::fs::remove_dir_all(folder);
 }
 
-fn install(setup: &Setup, tell: impl Fn(Value)) {
-    let result = setup.run(|step| tell(json!({ "step": step })));
+fn install(setup: &Setup, language: &str, tell: impl Fn(Value)) {
+    let result = setup.run(language, |step| tell(json!({ "step": step })));
     tell(match result {
         Ok(()) => json!({ "step": "installerDone" }),
         Err(Failure::IsOpen) => json!({ "step": "installerIsOpen" }),
@@ -93,14 +93,6 @@ fn main() -> wry::Result<()> {
                 .replace("__VERSION__", env!("CARGO_PKG_VERSION")),
         )
         .with_ipc_handler(move |request| match request.body().as_str() {
-            "install" => {
-                let (setup, proxy) = (setup.clone(), proxy.clone());
-                thread::spawn(move || {
-                    install(&setup, |state| {
-                        let _ = proxy.send_event(Action::Tell(state));
-                    });
-                });
-            }
             "open" => {
                 let action = match setup.open() {
                     Ok(()) => Action::Quit,
@@ -110,7 +102,15 @@ fn main() -> wry::Result<()> {
                 };
                 let _ = proxy.send_event(action);
             }
-            _ => {}
+            language => {
+                let (setup, proxy) = (setup.clone(), proxy.clone());
+                let language = language.to_string();
+                thread::spawn(move || {
+                    install(&setup, &language, |state| {
+                        let _ = proxy.send_event(Action::Tell(state));
+                    });
+                });
+            }
         })
         .with_navigation_handler(|url| {
             url == "about:blank" || (cfg!(windows) && url.starts_with("data:text/html"))

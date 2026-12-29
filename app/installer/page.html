@@ -167,7 +167,7 @@ button.addEventListener("click", () => {
     return;
   }
   tell({ step: "installerFiles" });
-  window.ipc.postMessage("install");
+  window.ipc.postMessage(code);
 });
 document.addEventListener("contextmenu", (event) => event.preventDefault());
 document.documentElement.lang = code;

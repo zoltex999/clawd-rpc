@@ -60,9 +60,12 @@ test("un réglage d'affichage absent vaut oui, un réglage abîmé est refusé",
   }
 });
 
-test("une langue inconnue donne le français, connected doit être un booléen", (t) => {
+test("une langue inconnue donne celle de l'ordinateur, connected doit être un booléen", (t) => {
   useSandbox(t, { applicationId: null, gif: "campfire", hidden: [], language: "xx" });
-  assert.equal(readConfig().language, "fr");
+  for (const [system, language] of [["fr-CH", "fr"], ["ja_JP.UTF-8", "ja"], ["de", "de"], ["sv-SE", "en"], ["und", "en"]]) {
+    process.env.CLAWD_RP_LANGUAGE = system;
+    assert.equal(readConfig().language, language, system);
+  }
   fs.writeFileSync(runtimePath("config.json"), JSON.stringify({ connected: "false", language: "en" }));
   assert.throws(readConfig, /config\.json is damaged/);
 });
